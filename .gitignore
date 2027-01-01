@@ -16,3 +16,5 @@
 /media/
 *.log
 node_modules/
+.dev.vars
+.wrangler/

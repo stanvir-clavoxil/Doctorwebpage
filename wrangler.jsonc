@@ -1,0 +1,12 @@
+// Cloudflare setup. ADMIN_PASSWORD is a secret: it is typed into Cloudflare, never here.
+{
+  "name": "prof-gc-das",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": false }, { "type": "Data", "globs": ["**/*.jpg"], "fallthrough": false }],
+  "durable_objects": { "bindings": [{ "name": "CHAMBER", "class_name": "Chamber" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Chamber"] }],
+  "vars": { "PUBLIC_SITE": "https://stanvir-clavoxil.github.io/Doctorwebpage", "DAILY_MESSAGE_LIMIT": "300" }
+}

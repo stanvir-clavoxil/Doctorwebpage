@@ -126,7 +126,7 @@ footer{background:var(--navy);color:#c8dcf0;padding:34px max(5vw,16px);font-size
       <g id="h"><path d="M186 112C166 66 128 70 104 118 78 172 66 238 80 262c12 18 62 8 92-18 18-16 18-84 14-132z" fill="url(#l)" stroke="#c9f7ff" stroke-width="2"/><path d="M200 104q-4 26-34 42M166 146q-28 10-46 46M166 146q-10 34-34 80M148 158q-22-6-32-22M140 208q-22 6-40 32M150 186q12 14 8 44" fill="none" stroke="#f3fdff" stroke-width="5" stroke-linecap="round"/></g></defs>
       <rect width="400" height="316" fill="url(#g)"/><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 400 0)"/><path d="M200 26v84" stroke="#f3fdff" stroke-width="17" stroke-linecap="round"/><path d="M200 30v76" stroke="#2f94cf" stroke-width="13" stroke-dasharray="3 8"/>
       <path d="M42 62Q120 6 190 24M360 74Q290 4 212 22" fill="none" stroke="#ffd87a" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
-      <use href="#p" transform="translate(40 66) scale(1.5)"/><use href="#p" transform="translate(362 78) scale(1.25)"/><use href="#p" transform="translate(120 32) scale(.7)"/><use href="#p" transform="translate(290 34) scale(.8)"/><use href="#p" transform="translate(36 208) scale(.75)"/><use href="#p" transform="translate(368 236)"/></svg></div><div class="next"><div><small>For an appointment</small><b>01721-868606</b></div><a class="btn" href="#book">Book now</a></div></div>
+      <use href="#p" transform="translate(40 66) scale(1.5)"/><use href="#p" transform="translate(362 78) scale(1.25)"/><use href="#p" transform="translate(120 32) scale(.7)"/><use href="#p" transform="translate(290 34) scale(.8)"/><use href="#p" transform="translate(36 208) scale(.75)"/><use href="#p" transform="translate(368 236)"/></svg></div><div class="next" id="next" data-dyn></div></div>
 </div></section>
 <section class="info" aria-label="Chamber details"><div class="in">
   <div><h2>Chamber hours</h2><dl id="hrs" data-dyn></dl><p style="margin-top:8px">Please call before you come.</p></div>
@@ -197,17 +197,10 @@ footer{background:var(--navy);color:#c8dcf0;padding:34px max(5vw,16px);font-size
       <fieldset class="w"><legend>Patient type</legend><div class="seg"><label><input type="radio" name="type" value="new" required><span>New</span></label><label><input type="radio" name="type" value="old"><span>Old</span></label><label><input type="radio" name="type" value="report"><span>Report</span></label></div></fieldset>
       <label class="w"><span>Preferred day</span><select id="day" data-dyn></select></label>
       <p id="err" class="w er" role="alert" data-dyn hidden></p>
-      <button class="btn w" id="go">Request appointment</button>
-      <small class="w">Your message app opens with the request written. Your SMS charge applies.</small>
+      <button class="btn w" id="go" data-dyn></button>
+      <small class="w" id="hint" data-dyn></small>
     </form>
-    <div id="done" tabindex="-1" hidden>
-      <h3>Last step: send the message</h3>
-      <p style="margin:10px 0">Press Send in your message app. The chamber gets your request only after that, and will contact you to confirm.</p>
-      <p id="msg" data-dyn style="background:#e6f3fb;border-radius:14px;padding:14px 16px;white-space:pre-line;overflow-wrap:anywhere"></p>
-      <div class="acts" style="margin-top:18px"><a class="btn" id="sms">Open SMS</a><button type="button" class="btn b" id="copy" data-dyn></button></div>
-      <p style="margin-top:14px">On a computer? Copy the message and send it from your phone to 01721-868606, or call.</p>
-      <button type="button" class="link" id="edit">Change details</button>
-    </div>
+    <div id="done" tabindex="-1" data-dyn hidden></div>
   </div>
 </div></section>
 </main>
@@ -216,12 +209,14 @@ footer{background:var(--navy);color:#c8dcf0;padding:34px max(5vw,16px);font-size
 <script>{
 const $=i=>document.getElementById(i);
 const B={
-"Please call before you come.":"আসার আগে অনুগ্রহ করে ফোন করুন।","For an appointment":"অ্যাপয়েন্টমেন্টের জন্য","Fill in the form and send it by SMS. Your appointment is set only when the chamber confirms it.":"ফর্মটি পূরণ করে এসএমএসে পাঠান। চেম্বার নিশ্চিত করলেই অ্যাপয়েন্টমেন্ট চূড়ান্ত হবে।",
-"Appointment request":"অ্যাপয়েন্টমেন্টের অনুরোধ","Preferred day":"যে দিন আসতে চান","Choose a day":"দিন বাছুন","Choose a day.":"একটি দিন বাছুন।","Request appointment":"অ্যাপয়েন্টমেন্টের অনুরোধ করুন","Your message app opens with the request written. Your SMS charge applies.":"আপনার মেসেজ অ্যাপে অনুরোধটি লেখা অবস্থায় খুলবে। এসএমএসের স্বাভাবিক খরচ লাগবে।",
-"Last step: send the message":"শেষ ধাপ: মেসেজটি পাঠান","Press Send in your message app. The chamber gets your request only after that, and will contact you to confirm.":"মেসেজ অ্যাপে Send চাপুন। এরপরই চেম্বার আপনার অনুরোধ পাবে এবং নিশ্চিত করতে যোগাযোগ করবে।",
-"Open SMS":"এসএমএস খুলুন","Open WhatsApp":"হোয়াটসঅ্যাপ খুলুন","Copy message":"মেসেজ কপি করুন","Copied":"কপি হয়েছে","Change details":"তথ্য পরিবর্তন করুন",
-"On a computer? Copy the message and send it from your phone to 01721-868606, or call.":"কম্পিউটারে আছেন? মেসেজটি কপি করে ফোন থেকে 01721-868606 নম্বরে পাঠান, অথবা কল করুন।",
+"Please call before you come.":"আসার আগে অনুগ্রহ করে ফোন করুন।","Fill in the form and send it by SMS. Your appointment is set only when the chamber confirms it.":"ফর্মটি পূরণ করে এসএমএসে পাঠান। চেম্বার নিশ্চিত করলেই অ্যাপয়েন্টমেন্ট চূড়ান্ত হবে।",
 "Founding head, Allergy and Clinical Immunology, Shaheed Suhrawardy Medical College Hospital":"প্রতিষ্ঠাতা প্রধান, অ্যালার্জি ও ক্লিনিক্যাল ইমিউনোলজি, শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ হাসপাতাল",
+"Fill in this short form. Your appointment is set when the chamber confirms it.":"ছোট ফর্মটি পূরণ করুন। চেম্বার নিশ্চিত করলে অ্যাপয়েন্টমেন্ট চূড়ান্ত হবে।",
+"Preferred day":"যে দিন আসতে চান","Choose a day":"দিন বাছুন","Choose a day.":"একটি দিন বাছুন।","(full)":"(পূর্ণ)","Next open day":"পরবর্তী খালি দিন","For an appointment":"অ্যাপয়েন্টমেন্টের জন্য","No open days right now. Please call 01721-868606.":"এখন কোনো দিন খালি নেই। 01721-868606 নম্বরে কল করুন।",
+"Request appointment":"অ্যাপয়েন্টমেন্টের অনুরোধ করুন","Sending…":"পাঠানো হচ্ছে…","The chamber will contact you to confirm.":"নিশ্চিত করতে চেম্বার আপনার সঙ্গে যোগাযোগ করবে।","Your message app opens with the request written. Your SMS charge applies.":"আপনার মেসেজ অ্যাপে অনুরোধটি লেখা অবস্থায় খুলবে। এসএমএসের স্বাভাবিক খরচ লাগবে।",
+"That day is now full. Please choose another.":"দিনটি পূর্ণ হয়ে গেছে। আরেকটি দিন বাছুন।","That day is not open. Please choose another.":"দিনটি খোলা নেই। আরেকটি দিন বাছুন।",
+"Appointment request":"অ্যাপয়েন্টমেন্টের অনুরোধ","Last step: send the message":"শেষ ধাপ: মেসেজটি পাঠান","Press Send in your message app. The chamber gets your request only after that, and will contact you to confirm.":"মেসেজ অ্যাপে Send চাপুন। এরপরই চেম্বার আপনার অনুরোধ পাবে এবং নিশ্চিত করতে যোগাযোগ করবে।",
+"Open SMS":"এসএমএস খুলুন","Open WhatsApp":"হোয়াটসঅ্যাপ খুলুন","Copy message":"মেসেজ কপি করুন","Copied":"কপি হয়েছে","Change details":"তথ্য পরিবর্তন করুন","On a computer? Copy the message and send it from your phone to 01721-868606, or call.":"কম্পিউটারে আছেন? মেসেজটি কপি করে ফোন থেকে 01721-868606 নম্বরে পাঠান, অথবা কল করুন।",
 "Draft for review. Yellow items need Prof. Das's confirmation before this goes live.":"পর্যালোচনার জন্য খসড়া। প্রকাশের আগে হলুদ অংশগুলো অধ্যাপক দাসকে নিশ্চিত করতে হবে।",
 "Prof. Dr. G. C. Das":"অধ্যাপক ডা. জি সি দাস","Allergy and asthma":"অ্যালার্জি ও অ্যাজমা","Services":"সেবাসমূহ","About":"পরিচিতি","Your visit":"সাক্ষাতের প্রস্তুতি","Contact":"যোগাযোগ","Gallery":"গ্যালারি","Video gallery":"ভিডিও গ্যালারি","Photo gallery":"ছবির গ্যালারি","Photos will appear here once the chamber adds them.":"চেম্বার থেকে ছবি যোগ করা হলে এখানে দেখা যাবে।","Show all photos":"সব ছবি দেখুন","Previous":"আগেরটি","Next":"পরেরটি","Close":"বন্ধ করুন","Play video":"ভিডিও চালান","Photo":"ছবি","Book now":"সিরিয়াল নিন","Main":"প্রধান মেনু","Menu":"মেনু","Language":"ভাষা","Call":"কল করুন",
 "Prof. Dr. Gobinda Chandra Das":"অধ্যাপক ডা. গোবিন্দ চন্দ্র দাস","Allergy and asthma specialist at The Allergy & Asthma Center, West Panthapath, Dhaka":"অ্যালার্জি ও অ্যাজমা বিশেষজ্ঞ, দি অ্যালার্জি অ্যান্ড অ্যাজমা সেন্টার, পশ্চিম পান্থপথ, ঢাকা","MBBS, DCH, MCPS":"এমবিবিএস, ডিসিএইচ, এমসিপিএস",
@@ -261,6 +256,8 @@ while(w.nextNode()){const n=w.currentNode;if(!n.data.trim())continue;if(!orig.ha
 document.querySelectorAll('[aria-label]:not([data-dyn] *)').forEach(e=>{e.dataset.al??=e.getAttribute('aria-label');e.setAttribute('aria-label',T(e.dataset.al))});
 document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
 const setLang=(l,f)=>{lang=l;store.set(l);translate();f()};
+// Where bookings go. Empty means this same server. WHATSAPP: the chamber's number, such as 8801721868606, once it is known to be on WhatsApp.
+const API="",WHATSAPP='';
 const S=[
 ['Allergy testing','Tests that help find what is causing your symptoms, such as dust, pollen or certain foods.','<path d="M14 4h8v18a4 4 0 0 1-8 0zM12 4h12M14 14h8M28 24q4 5 0 8-4-3 0-8z"/>'],
 ['Immunotherapy','Gradual, measured doses of an allergen over time, to reduce the body\'s reaction to it.','<path d="M22 6l8 8M26 10l-4 4M12 16l8 8 6-6-8-8zM12 24l-8 8M15 19l2 2"/>'],
@@ -269,13 +266,13 @@ const S=[
 ['Food and drug allergy','Finding the food or medicine behind a reaction, and planning how to avoid it safely.','<path d="M8 4v10a4 4 0 0 0 8 0V4M12 4v28M21 22l8-8a4 4 0 0 1 5 5l-8 8a4 4 0 0 1-5-5zM25 18l5 5"/>'],
 ['Eczema and skin allergy','Treatment for itchy, inflamed skin and long-lasting skin allergies.','<path d="M4 12q7-5 14 0t14 0M4 22q7-5 14 0t14 0M10 30h.1M18 29h.1M26 30h.1M12 5h.1M24 5h.1"/>']];
 /* ---- gallery ---- */
-let G={photos:[{"ref":"3-portrait.jpg","en":"Prof. Dr. Gobinda Chandra Das","bn":"অধ্যাপক ডা. গোবিন্দ চন্দ্র দাস"},{"ref":"1-lecture.jpg","en":"Giving a lecture","bn":"বক্তৃতা দিচ্ছেন"},{"ref":"2-conference.jpg","en":"At an American College for Advancement in Medicine conference","bn":"আমেরিকান কলেজ ফর অ্যাডভান্সমেন্ট ইন মেডিসিনের সম্মেলনে"}],portrait:'3-portrait.jpg',videos:[
+let G={src:'photos/',photos:[{"ref":"1-lecture.jpg","src":"photos/","en":"Giving a lecture","bn":"বক্তৃতা দিচ্ছেন"},{"ref":"2-conference.jpg","src":"photos/","en":"At an American College for Advancement in Medicine conference","bn":"আমেরিকান কলেজ ফর অ্যাডভান্সমেন্ট ইন মেডিসিনের সম্মেলনে"},{"ref":"3-portrait.jpg","src":"photos/","en":"Prof. Dr. Gobinda Chandra Das","bn":"অধ্যাপক ডা. গোবিন্দ চন্দ্র দাস"}],portrait:'3-portrait.jpg',videos:[
   { yt: 'JG_JHum3oQY', bn: 'রাঙা সকাল অনুষ্ঠানে সাক্ষাৎকার', en: 'Interview on Ranga Shokal', by: 'Maasranga Television' },
   { yt: '30Zjh-RmNfw', bn: 'অ্যালার্জিক অ্যাজমা থেকে বাঁচার উপায়', en: 'How to protect yourself from allergic asthma', by: 'UniMed UniHealth Pharmaceuticals' },
   { yt: 'cNRKeGDd0u4', bn: 'এলার্জি এবং এ্যাজমা রোগের কারন লক্ষণ ও প্রতিকার', en: 'Allergy and asthma: causes, symptoms and care', by: 'Prof. Dr. Gobinda Chandra Das' },
   { yt: 'uYtPjb7M2b4', bn: 'অ্যালার্জির প্রতিকারে কী করবেন?', en: 'What to do about allergies', by: 'NTV' },
   { yt: 'W0pI6ldkIHY', bn: 'কি কি পদ্ধতিতে এলার্জি পরীক্ষা করা হয়?', en: 'How allergies are tested', by: 'Boishakhi TV' }].map(v=>({...v,ref:v.yt}))},vi=0,playing=false,more=false,pi=0;
-const cap=m=>(lang==='bn'?m.bn||m.en:m.en||m.bn)||'',thumb=(r,k)=>`https://i.ytimg.com/vi/${encodeURIComponent(r)}/${k}.jpg`,src=m=>'photos/'+encodeURIComponent(m.ref);
+const cap=m=>(lang==='bn'?m.bn||m.en:m.en||m.bn)||'',thumb=(r,k)=>`https://i.ytimg.com/vi/${encodeURIComponent(r)}/${k}.jpg`,src=m=>(m.src||API+'/media/')+encodeURIComponent(m.ref);
 function videos(){const v=G.videos[vi];$('vids').hidden=!v;if(!v)return;const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.ref),face=`<img src="${thumb(v.ref,'hqdefault')}" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></i>`,lab=esc(T('Play video')+': '+cap(v));
 if(!playing){$('play').innerHTML=location.protocol==='file:'?`<a href="${u}" target="_blank" rel="noopener" aria-label="${lab}">${face}</a>`:`<button type="button" aria-label="${lab}">${face}</button>`}
 $('vcap').innerHTML=`<h3>${esc(cap(v))}</h3><p>${esc(v.by)}</p>`;
@@ -285,7 +282,7 @@ $('play').onclick=e=>{if(e.target.closest('button'))start()};
 $('vlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;vi=+b.dataset.i;playing=false;videos();if(location.protocol!=='file:')start();if(innerWidth<821)$('vids').scrollIntoView()};
 function photos(){const p=G.photos,n=more?p.length:9;$('phs').hidden=!p.length&&!document.body.classList.contains('draft');$('nopic').hidden=!!p.length;$('allp').hidden=p.length<=n;$('pics').className='pics'+(p.length>4?' lots':'');
 $('pics').innerHTML=p.slice(0,n).map((m,i)=>`<li><button type="button" data-i="${i}" aria-label="${esc(cap(m)||T('Photo')+' '+num(i+1))}"><img src="${src(m)}" alt="" loading="lazy"></button></li>`).join('');
-const f=document.querySelector('.photo');if(G.portrait){let i=f.querySelector('img');if(!i){i=new Image();f.replaceChildren(i)}const u='photos/'+encodeURIComponent(G.portrait);if(i.getAttribute('src')!==u)i.src=u;i.alt=T('Prof. Dr. Gobinda Chandra Das')}}
+const f=document.querySelector('.photo');if(G.portrait){let i=f.querySelector('img');if(!i){i=new Image();f.replaceChildren(i)}const u=(G.src||API+'/media/')+encodeURIComponent(G.portrait);if(i.getAttribute('src')!==u)i.src=u;i.alt=T('Prof. Dr. Gobinda Chandra Das')}}
 function pic(i){const p=G.photos;pi=(i+p.length)%p.length;const m=p[pi];$('bi').src=src(m);$('bi').alt=cap(m)||T('Photo');$('bt').textContent=cap(m);$('bn').textContent=num(pi+1)+' / '+num(p.length);$('bp').hidden=$('bx').hidden=p.length<2}
 $('pics').onclick=e=>{const b=e.target.closest('button');if(b){pic(+b.dataset.i);$('box').showModal()}};$('allp').onclick=()=>{more=true;photos()};
 $('bp').onclick=()=>pic(pi-1);$('bx').onclick=()=>pic(pi+1);$('bc').onclick=()=>$('box').close();$('box').onkeydown=e=>{if(e.key==='ArrowLeft')pic(pi-1);if(e.key==='ArrowRight')pic(pi+1)};
@@ -295,25 +292,36 @@ const gal=()=>{videos();photos()};
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const HOURS={0:['17:00','21:00'],1:['17:00','21:00'],2:['17:00','21:00'],3:['17:00','21:00'],6:['09:00','15:00']};
+async function api(p,b){let r;try{r=await fetch(API+p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{})}catch{throw Error('Could not connect. Please try again or call 01721-868606.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error||'Could not connect. Please try again or call 01721-868606.'),{s:r.status});return j}
+// Bookings are saved on the server. If it cannot be reached, the form writes an SMS to the chamber instead, so patients are never stuck.
+let data,sms=true,req,last;
 function hours(h){const g=[];for(const i of[6,0,1,2,3,4,5]){if(!h[i])continue;const v=h[i].join('-'),l=g.at(-1);if(l&&l.v===v&&(l.b+1)%7===i)l.b=i;else g.push({a:i,b:i,v})}
 $('hrs').innerHTML=g.map(x=>{const[o,c]=x.v.split('-').map(t=>t12(t).replace(/:(00|০০)/,lang==='bn'?'টা':''));return`<div><dt>${T(WD[x.a])}${x.a===x.b?'':T(' to ')+T(WD[x.b])}</dt><dd><span class="check">${o}${T(' to ')}${c}</span></dd></div>`}).join('')}
 function draw(){
 $('svc').innerHTML=S.map(s=>`<li><div class="ic"><svg viewBox="0 0 36 36" aria-hidden="true">${s[2]}</svg></div><h3>${T(s[0])}</h3><p>${T(s[1])}</p></li>`).join('');
-hours(HOURS);
-const o=$('day').value,now=Date.now()+216e5;$('day').innerHTML='<option value="">'+T('Choose a day')+'</option>';
-for(let i=0;i<15;i++){const d=new Date(now+i*864e5).toISOString(),h=HOURS[new Date(d.slice(0,10)+'T00:00Z').getUTCDay()];if(!h||!i&&d.slice(11,16)>=h[1])continue;$('day').add(new Option(dt(d.slice(0,10),long),d.slice(0,10)))}
-$('day').value=o;if($('day').selectedIndex<0)$('day').value='';$('copy').textContent=T('Copy message');if(!$('err').hidden)$('err').textContent=T($('err').dataset.m);if(req)write()}
-let req;const fail=m=>{$('err').hidden=!m;$('err').dataset.m=m;$('err').textContent=T(m)},latin=v=>v.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
-function write(){const K={new:'New',old:'Old',report:'Report'},m=[T('Appointment request'),T('Patient\'s name')+': '+req.name,T('Age (years)')+': '+num(req.age),T('Mobile number')+': '+req.phone,T('Patient type')+': '+T(K[req.type]),T('Preferred day')+': '+dt(req.day,long)].join('\n'),e=encodeURIComponent(m);
-$('msg').textContent=m;$('copy').textContent=T('Copy message');$('sms').href='sms:+8801721868606?body='+e;if($('wa'))$('wa').href='https://wa.me/?text='+e}
-$('f').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim(),a=latin($('age').value.trim()),phone=latin($('phone').value).replace(/[\s()-]/g,'').replace(/^(\+?88|0088)(?=01)/,''),type=document.querySelector('[name=type]:checked')?.value,day=$('day').value;
-const bad=name.length<2?['Enter the patient\'s name.','name']:!/^\d{1,3}$/.test(a)||+a>120?['Enter the age in years, from 0 to 120.','age']:!/^01[3-9]\d{8}$/.test(phone)?['Enter a Bangladeshi mobile number, such as 01712-345678.','phone']:!type?['Choose the patient type.']:!day?['Choose a day.','day']:0;
-if(bad){fail(bad[0]);(bad[1]?$(bad[1]):document.querySelector('[name=type]')).focus();return}
-fail('');req={name,age:+a,phone,type,day};write();$('f').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'});if(matchMedia('(pointer:coarse)').matches)location.href=$('sms').href};
-$('edit').onclick=()=>{$('done').hidden=true;$('f').hidden=false;$('name').focus()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent)}catch{const r=document.createRange();r.selectNodeContents($('msg'));getSelection().removeAllRanges();getSelection().addRange(r);if(!document.execCommand('copy'))return}$('copy').textContent=T('Copied')};
+hours(data?.hours||HOURS);const list=sms?own():data?.days||[],n=!sms&&list.find(d=>!d.full),o=$('day').value;
+$('next').innerHTML=`<div><small>${T(n?'Next open day':'For an appointment')}</small><b>${n?dt(n.date,long):'01721-868606'}</b></div><a class="btn" href="#book">${T('Book now')}</a>`;
+$('day').innerHTML=`<option value="">${T(!data&&!sms?'Loading open times…':'Choose a day')}</option>`+list.map(d=>`<option value="${d.date}" ${d.full?'disabled':''}>${dt(d.date,long)}${d.full?' '+T('(full)'):''}</option>`).join('');$('day').value=o;if($('day').selectedIndex<0)$('day').value='';
+if(!$('go').dataset.busy)$('go').textContent=T('Request appointment');$('hint').textContent=T(sms?'Your message app opens with the request written. Your SMS charge applies.':data&&!n?'No open days right now. Please call 01721-868606.':'The chamber will contact you to confirm.');
+if(!$('err').hidden)$('err').textContent=T($('err').dataset.m);if(!$('done').hidden)show()}
+function own(){const out=[],now=Date.now()+216e5;for(let i=0;i<22;i++){const d=new Date(now+i*864e5).toISOString(),h=HOURS[new Date(d.slice(0,10)+'T00:00Z').getUTCDay()];if(h&&(i||d.slice(11,16)<h[0]))out.push({date:d.slice(0,10)})}return out}
+async function load(){try{data=await api('/api/days');sms=false}catch{if(!data)sms=true}draw()}
+const fail=m=>{$('err').hidden=!m;$('err').dataset.m=m;$('err').textContent=T(m)},latin=v=>v.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
+function show(){if(last)return saved();const m=[T('Appointment request'),T('Patient\'s name')+': '+req.name,T('Age (years)')+': '+num(req.age),T('Mobile number')+': '+req.phone,T('Patient type')+': '+T({new:'New',old:'Old',report:'Report'}[req.type]),T('Preferred day')+': '+dt(req.date,long)].join('\n'),e=encodeURIComponent(m);
+$('done').innerHTML=`<h3>${T('Last step: send the message')}</h3><p style="margin:10px 0">${T('Press Send in your message app. The chamber gets your request only after that, and will contact you to confirm.')}</p><p id="msg" style="background:#e6f3fb;border-radius:14px;padding:14px 16px;white-space:pre-line;overflow-wrap:anywhere">${esc(m)}</p><div class="acts" style="margin-top:18px"><a class="btn" id="sms" href="sms:+8801721868606?body=${e}">${T('Open SMS')}</a>${WHATSAPP?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${e}">${T('Open WhatsApp')}</a>`:''}<button type="button" class="btn b" id="copy">${T('Copy message')}</button></div><p style="margin-top:14px">${T('On a computer? Copy the message and send it from your phone to 01721-868606, or call.')}</p><button type="button" class="link" id="edit">${T('Change details')}</button>`;
+$('edit').onclick=()=>{$('done').hidden=true;$('f').hidden=false;$('name').focus()};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(m)}catch{getSelection().selectAllChildren($('msg'));if(!document.execCommand('copy'))return}$('copy').textContent=T('Copied')}}
+function saved(){const a=last;$('done').innerHTML=`<h3>${T(a.status==='pending'?'We have your request':'Your appointment is booked')}</h3><p class="big">${dt(a.date,long)}, ${t12(a.time)}${T(' to ')}${t12(a.till)}</p><p>${esc(a.name)}<br>${T('Booking code')}: <b>${esc(a.code)}</b></p>${a.status==='pending'?`<p style="margin-top:10px">${T('The chamber will contact you to confirm.')}</p>`:''}<div class="acts"><a class="btn b" href="${esc(API+a.link)}">${T('View, change or cancel')}</a><button type="button" class="btn" id="again">${T('Book another')}</button></div><p style="margin-top:14px">${T("Keep that page's link. It shows live updates about your appointment.")}</p>`;
+$('again').onclick=()=>{$('f').reset();last=null;$('done').hidden=true;$('f').hidden=false;load()}}
+const finish=()=>{show();$('f').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})};
+$('f').onsubmit=async e=>{e.preventDefault();if($('go').dataset.busy)return;const name=$('name').value.trim(),age=latin($('age').value.trim()),phone=latin($('phone').value).replace(/[\s()-]/g,'').replace(/^(\+?88|0088)(?=01)/,''),type=document.querySelector('[name=type]:checked')?.value,date=$('day').value;
+const bad=name.length<2?['Enter the patient\'s name.','name']:!/^\d{1,3}$/.test(age)||+age>120?['Enter the age in years, from 0 to 120.','age']:!/^01[3-9]\d{8}$/.test(phone)?['Enter a Bangladeshi mobile number, such as 01712-345678.','phone']:!type?['Choose the patient type.']:!date?['Choose a day.','day']:0;
+if(bad){fail(bad[0]);(bad[1]?$(bad[1]):document.querySelector('[name=type]')).focus();return}fail('');req={name,age:+age,phone,type,date,lang};
+if(sms){finish();if(matchMedia('(pointer:coarse)').matches)location.href=$('sms').href;return}
+$('go').dataset.busy=1;$('go').disabled=true;$('go').textContent=T('Sending…');let no='';try{last=await api('/api/book',req)}catch(x){no=x.message;if(x.s===409)await load()}
+delete $('go').dataset.busy;$('go').disabled=false;draw();if(no)return fail(no);finish()};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l,()=>{draw();gal()})});
 const nav=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};$('menu').onclick=()=>nav(!$('nav').classList.contains('open'));$('nav').onclick=()=>nav(false);addEventListener('keydown',e=>e.key==='Escape'&&nav(false));
-translate();draw();gal();
+translate();draw();gal();if(API)api('/api/gallery').then(g=>{G=g;gal()}).catch(()=>{});
+setInterval(()=>{if(!document.hidden&&!sms&&$('done').hidden&&!$('go').dataset.busy)load()},60000);
 }</script>
 </body></html>
