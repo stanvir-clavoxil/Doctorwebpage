@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prof. Dr. Gobinda Chandra Das</title>
+<meta name="description" content="Prof. Dr. Gobinda Chandra Das, allergy and asthma specialist. The Allergy & Asthma Center, West Panthapath, Dhaka. Book an appointment online or call 01721-868606.">
+<!-- Before going live: 1) correct the items marked class="check", 2) add the photo on the chamber page, 3) change <body class="draft"> to <body>. That hides every draft note. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#06264f;--blue:#1259b8;--green:#0b7a4b;--mint:#bfe9d3;--sky:#b4dcf4;--ink:#10243c;--soft:#4a5d73;--cyan:#4fdcf5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(29px,3.6vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+a{color:var(--blue)}svg{display:block}
+:focus-visible{outline:3px solid #f08a24;outline-offset:3px}
+.band{padding:clamp(48px,7vw,92px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:12px;background:var(--green);color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:#075f39}.btn.b{background:var(--blue)}.btn.b:hover{background:#0c4690}
+/* draft notes */
+.note{display:none}
+.draft .note{display:block;background:#ffe9a8;color:#4d3800;padding:10px max(5vw,16px);font-size:15px;text-align:center}
+.draft .check{background:#fff0bd;color:#3e2e00;border-radius:5px;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html[lang=bn] .draft .check::after{content:" (নিশ্চিত করতে হবে)"!important}
+.draft .check::after{content:" (to confirm)";font-size:.8em;font-weight:500}
+/* header */
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 #dbe6ee}
+header .in{display:flex;align-items:center;gap:26px;min-height:72px;padding:0 max(5vw,16px);max-width:1310px}
+.logo{margin-right:auto;font-weight:800;font-size:19px;line-height:1.15;color:var(--ink);text-decoration:none}
+.logo small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+nav{display:flex;gap:24px}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}nav a:hover{color:var(--green)}
+/* language switch, menu */
+html[lang=bn] body{font-family:"Hind Siliguri",Figtree,"Nirmala UI",sans-serif;line-height:1.65}html[lang=bn] :is(h1,h2){font-weight:700;letter-spacing:0;line-height:1.25}html[lang=bn] h3{line-height:1.4}
+.lang{display:flex;flex:none;border:1px solid #b5c6d4;border-radius:11px;padding:3px;background:#f3f7fa}.lang button{border:0;border-radius:8px;background:none;color:var(--ink);font:600 15px/1 Figtree,"Hind Siliguri",sans-serif;min-height:38px;padding:0 12px;cursor:pointer}.lang [aria-pressed=true]{background:var(--navy);color:#fff}
+#menu{display:none;border:1px solid #b5c6d4;background:#fff;border-radius:11px;width:46px;height:46px;cursor:pointer;place-content:center}#menu svg{width:22px;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+/* hero */
+.hero{background:linear-gradient(115deg,#c9eedb,#dcf1f3 48%,#a9d5f3);padding-block:clamp(34px,4.5vw,64px) clamp(84px,9vw,118px)}
+.hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,68px);align-items:center}
+.hero .sub{font-size:clamp(19px,2vw,23px);line-height:1.45;margin-top:16px;color:#29435c}.hero .q{margin-top:12px;font-weight:600}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.art{position:relative;padding-bottom:58px}.lung{border-radius:32px;overflow:hidden;background:var(--navy);height:clamp(270px,31vw,392px);box-shadow:0 24px 60px #0c3c6b38}.lung svg{width:100%;height:100%}
+.next{position:absolute;left:clamp(12px,3vw,30px);right:clamp(12px,3vw,30px);bottom:0;background:#fff;border-radius:20px;box-shadow:0 14px 40px #0c3c6b33;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:92px}
+.next small{display:block;color:var(--soft);font-size:15px}.next b{font-size:19px;line-height:1.3;display:block}.next .btn{flex:none;padding:10px 18px}
+.info{padding:0 max(5vw,16px);margin-top:-46px;position:relative}.info .in{background:#fff;border-radius:22px;box-shadow:0 14px 44px #0c3c6b22;display:grid;grid-template-columns:1.5fr .8fr 1.35fr 1fr}
+.info .in>div{padding:22px 24px;border-left:1px solid #dbe6ee}.info .in>div:first-child{border:0}.info h2{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0;line-height:1.4;margin-bottom:4px}.info p,.info dl{font-weight:600;font-size:16px}.info dl div{display:flex;flex-wrap:wrap;gap:0 8px}.info dt{font-weight:500}.info .n{font-size:21px;font-weight:700}
+.photo{margin:0;border-radius:26px;overflow:hidden;position:relative;background:#cfe6f5;aspect-ratio:4/3.4}.photo svg,.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.photo figcaption{display:none}.draft .photo figcaption{display:block;position:absolute;inset:auto 14px 14px;background:#fff0bd;color:#3e2e00;border-radius:10px;padding:6px 10px;font-size:14px;text-align:center}
+/* care */
+.care{background:var(--navy);color:#fff;background-image:radial-gradient(60% 90% at 85% 0,#0f5599,transparent)}
+.care .lead{color:#c8dcf0;max-width:38em;margin-top:12px}
+.care ul{display:grid;grid-template-columns:repeat(3,1fr);gap:38px 44px;margin-top:44px}
+.care li p{color:#c8dcf0;margin-top:6px}
+.care .ic{width:68px;height:68px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-content:center;margin-bottom:16px;box-shadow:0 0 24px #1f9ed466}
+.ic svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* about */
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,72px);align-items:start}
+.about{padding-top:clamp(56px,7vw,92px)}.about .tx p{margin-top:14px;color:var(--soft)}.about .cred{margin-top:26px}
+.cred{border-top:2px solid var(--ink)}
+.cred div{padding:16px 0;border-bottom:1px solid #d3dfe8;display:grid;grid-template-columns:9.5em 1fr;gap:16px}
+.cred dt{color:var(--soft)}.cred dd{font-weight:600}
+/* visit */
+.visit{background:#dff3e9}
+.visit .arm{border-radius:34px;overflow:hidden}
+.visit li{padding:14px 0;border-bottom:1px solid #a9d3bf}.visit li:first-child{margin-top:12px}
+.sos{margin-top:22px;background:#fff;border-radius:16px;padding:16px 20px}
+/* gallery */
+.gal h2{margin-bottom:24px}.gal .ph{margin-top:clamp(48px,6vw,76px)}
+.vid{display:grid;grid-template-columns:1.75fr 1fr;gap:24px;align-items:start}.vid .play{border-radius:24px;overflow:hidden;background:var(--navy);aspect-ratio:16/9;position:relative}.play iframe{border:0;width:100%;height:100%;display:block}
+.play a,.play button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;display:block}.play img{width:100%;height:100%;object-fit:cover;display:block}.play i{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--green);display:grid;place-content:center;box-shadow:0 8px 30px #06264f80}.play i svg{width:34px;fill:#fff;margin-left:6px}
+.vid .cap{margin-top:14px}.vid .cap p,.vlist small{color:var(--soft);font-size:15px;font-weight:400}
+.vlist{display:grid;gap:8px}.vlist button{width:100%;display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center;text-align:left;border:0;background:none;border-radius:16px;padding:8px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink);cursor:pointer}.vlist button:hover{background:#eef5fa}.vlist [aria-current=true]{background:#e2f0fa}.vlist img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#cfe6f5}.vlist small{display:block}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:14px}.pics button{border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:#cfe6f5;cursor:zoom-in}.pics.lots li:first-child{grid-column:span 2;grid-row:span 2}.pics button{width:100%;height:100%;display:block}.pics img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.none{border:2px dashed #8fb4cf;border-radius:22px;padding:40px 20px;text-align:center;background:#f3f9fd;color:var(--soft)}
+#box{border:0;padding:0;background:#051b38;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}#box[open]{display:grid;grid-template-rows:auto 1fr auto}#box::backdrop{background:#051b38}#box img{width:100%;height:100%;min-height:0;object-fit:contain}#box .t{display:flex;justify-content:space-between;align-items:center;padding:12px 18px}#box p{padding:14px 18px;text-align:center;min-height:56px}#box button{min-height:46px;min-width:46px;border:1px solid #ffffff80;border-radius:12px;background:none;color:#fff;font:inherit;font-weight:600;padding:8px 16px;cursor:pointer}#box .n{display:flex;gap:10px}#box .m{min-height:0;padding:0 14px}
+/* book */
+.panel{background:#fff;border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 50px #0c3c6b26}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}form .w{grid-column:1/-1}[hidden]{display:none!important}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:16px;padding:0 0 6px}legend span{font-weight:400;color:var(--soft)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 10px}.slots .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.days button,.slots button{border:1px solid #8fa6b8;border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;min-height:46px;cursor:pointer}
+.days button{flex:none;width:86px;padding:8px 4px;line-height:1.3}.days small{display:block;font-size:14px}.days button:disabled{background:#eef2f5;color:#5d6e7e;cursor:default}
+.days [aria-pressed=true],.slots [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.days [aria-pressed=true] small{color:#fff}
+.tick label{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:26px}.tick input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--green)}
+.er{margin-top:12px;color:#a3171c;font-weight:600}#demo{background:#fff0bd;color:#3e2e00;border-radius:10px;padding:8px 12px;font-size:15px;margin-bottom:16px}
+#done h3{font-size:27px}#done .big{font-size:21px;font-weight:700;margin:10px 0}#done li{border-top:1px solid #d3dfe8;padding:12px 0}#done li b{display:block}#done ul{margin:16px 0}label{font-weight:600;font-size:16px;display:block}
+input,select,textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid #8fa6b8;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.4}
+textarea{min-height:92px;resize:vertical}
+form small{color:var(--soft);font-size:15px}
+.book{background:linear-gradient(110deg,#a9d5f3,#cfe9f5 50%,#c5ecd8)}
+.book address{font-style:normal;margin:18px 0;font-size:18px}.book .tel{font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--navy);text-decoration:none;display:inline-block;margin:6px 0}
+footer{background:var(--navy);color:#c8dcf0;padding:34px max(5vw,16px);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}footer b{color:#fff}footer p{max-width:44em}
+.steps{display:flex;gap:8px;margin-bottom:22px;padding:0;list-style:none}.steps li{flex:1;border-top:4px solid #d3dfe8;padding-top:8px;font-size:15px;color:var(--soft)}.steps li.on{border-color:var(--green);color:var(--ink);font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0}.seg label{position:relative}.seg span{display:grid;place-content:center;min-height:50px;border:1px solid #8fa6b8;border-radius:12px;cursor:pointer;text-align:center}.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}.seg input:focus-visible+span{outline:3px solid #f08a24;outline-offset:2px}
+.grp{margin-top:14px}.grp>p{font-size:15px;color:var(--soft);margin-bottom:4px}.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e6f3fb;border-radius:14px;padding:12px 16px}.pick b{display:block;font-size:18px;line-height:1.35}.link{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;text-decoration:underline;min-height:44px;cursor:pointer}
+.bar{display:none}.btn:disabled{background:#d5dee5;color:#4a5d73;cursor:default}
+@media(max-width:1100px){#menu{display:grid}nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px max(5vw,16px) 16px;flex-direction:column;gap:0;box-shadow:0 14px 24px #0c3c6b26}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid #e3ebf1}header .in{gap:12px}}
+@media(max-width:1000px){.info .in{grid-template-columns:1fr 1fr}.info .in>div:nth-child(3){border-left:0}.info .in>div:nth-child(n+3){border-top:1px solid #dbe6ee}}
+@media(max-width:820px){.vid{grid-template-columns:1fr}.pics{grid-template-columns:repeat(3,1fr)}.hero .in,.two{grid-template-columns:1fr}.care ul{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pics{grid-template-columns:1fr 1fr;gap:10px}.vlist button{grid-template-columns:110px 1fr}header .btn{display:none}.logo{font-size:17px}.care ul{grid-template-columns:1fr;gap:26px}.care li{display:grid;grid-template-columns:auto 1fr;column-gap:16px}.care .ic{width:56px;height:56px;margin:0;grid-row:span 2}form{grid-template-columns:1fr}.cred div{grid-template-columns:1fr;gap:2px}
+.info .in{grid-template-columns:1fr}.info .in>div{border-left:0;border-top:1px solid #dbe6ee;padding:16px 20px}.next{align-items:stretch;flex-direction:column;gap:10px}.art{padding-bottom:104px}
+.bar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;inset:auto 0 0;z-index:6;background:#fff;padding:10px 16px;box-shadow:0 -4px 20px #0c3c6b26}footer{padding-bottom:96px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="draft">
+<p class="note" >Draft for review. Yellow items need Prof. Das's confirmation before this goes live.</p>
+<header><div class="in">
+  <a class="logo" href="#top"><span>Prof. Dr. G. C. Das</span><small>Allergy and asthma</small></a>
+  <nav id="nav" aria-label="Main"><a href="#care">Services</a><a href="#about">About</a><a href="#visit">Your visit</a><a href="#gallery">Gallery</a><a href="#book">Contact</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="bn" lang="bn">বাংলা</button><button type="button" data-l="en" lang="en">English</button></div>
+  <a class="btn" href="#book">Book now</a>
+  <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="top">
+<section class="band hero"><div class="in">
+  <div><h1>Prof. Dr. Gobinda Chandra Das</h1>
+    <p class="sub">Allergy and asthma specialist at The Allergy &amp; Asthma Center, West Panthapath, Dhaka</p>
+    <p class="q">MBBS, DCH, MCPS</p>
+    <div class="acts"><a class="btn" href="#book">Book an appointment</a><a class="btn b" href="tel:+8801721868606">Call 01721-868606</a></div></div>
+  <div class="art"><div class="lung"><svg viewBox="0 0 400 316" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of lungs with pollen in the air around them">
+      <defs><radialGradient id="g" cy=".45"><stop stop-color="#1c86c9"/><stop offset="1" stop-color="#06264f"/></radialGradient><linearGradient id="l" x2="0" y2="1"><stop stop-color="#a5f0ff" stop-opacity=".75"/><stop offset="1" stop-color="#2d8fd6" stop-opacity=".5"/></linearGradient>
+      <g id="p"><circle r="15" fill="none" stroke="#e9a21d" stroke-width="7" stroke-dasharray="3.5 4.35"/><circle r="13" fill="#ffc84a"/><circle cx="-4" cy="-4" r="4" fill="#ffe7a6"/><circle cx="5" cy="4" r="2.5" fill="#d98f12"/></g>
+      <g id="h"><path d="M186 112C166 66 128 70 104 118 78 172 66 238 80 262c12 18 62 8 92-18 18-16 18-84 14-132z" fill="url(#l)" stroke="#c9f7ff" stroke-width="2"/><path d="M200 104q-4 26-34 42M166 146q-28 10-46 46M166 146q-10 34-34 80M148 158q-22-6-32-22M140 208q-22 6-40 32M150 186q12 14 8 44" fill="none" stroke="#f3fdff" stroke-width="5" stroke-linecap="round"/></g></defs>
+      <rect width="400" height="316" fill="url(#g)"/><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 400 0)"/><path d="M200 26v84" stroke="#f3fdff" stroke-width="17" stroke-linecap="round"/><path d="M200 30v76" stroke="#2f94cf" stroke-width="13" stroke-dasharray="3 8"/>
+      <path d="M42 62Q120 6 190 24M360 74Q290 4 212 22" fill="none" stroke="#ffd87a" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <use href="#p" transform="translate(40 66) scale(1.5)"/><use href="#p" transform="translate(362 78) scale(1.25)"/><use href="#p" transform="translate(120 32) scale(.7)"/><use href="#p" transform="translate(290 34) scale(.8)"/><use href="#p" transform="translate(36 208) scale(.75)"/><use href="#p" transform="translate(368 236)"/></svg></div><div class="next" id="next" data-dyn></div></div>
+</div></section>
+<section class="info" aria-label="Chamber details"><div class="in">
+  <div><h2>Chamber hours</h2><dl id="hrs" data-dyn></dl></div>
+  <div><h2>Experience</h2><p class="n"><span class="check">30 years</span></p></div>
+  <div><h2>Chamber address</h2><p>3rd Floor, Skytouch Rajkush, 43R/5C West Panthapath, Dhaka 1207</p></div>
+  <div><h2>Phone</h2><p class="n"><a href="tel:+8801721868606">01721-868606</a></p></div>
+</div></section>
+
+<section class="band about" id="about"><div class="in two">
+  <figure class="photo">
+      <!-- The chamber page can set this photo -->
+      <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#b4d6ec" d="M0 0h400v340H0z"/><circle cx="200" cy="170" r="150" fill="#cfe6f5"/><circle cx="200" cy="142" r="58" fill="#5f93b8"/><path d="M74 340c0-86 56-118 126-118s126 32 126 118z" fill="#5f93b8"/></svg>
+      <figcaption>Photo of Prof. Das goes here</figcaption>
+    </figure>
+  <div class="tx"><h2>About Prof. Das</h2>
+    <p>Prof. Dr. Gobinda Chandra Das specialises in allergy, asthma and clinical immunology, and sees patients at The Allergy &amp; Asthma Center in West Panthapath.</p>
+    <p>Prof. Das was the founding head of Allergy and Clinical Immunology at Shaheed Suhrawardy Medical College Hospital, Dhaka.</p><dl class="cred">
+    <div><dt>Qualifications</dt><dd>MBBS, DCH, MCPS</dd></div>
+    <div><dt>Specialisation</dt><dd>Allergy and asthma (Spain)</dd></div>
+    <div><dt>Hospital post</dt><dd><span class="check">Retired founding head, Allergy and Clinical Immunology, Shaheed Suhrawardy Medical College Hospital</span></dd></div>
+    <div><dt>Memberships</dt><dd>Fellow, Indian College of Allergy &amp; Applied Immunology<br><span class="check">Member, American College of Allergy, Asthma &amp; Immunology</span></dd></div>
+  </dl></div>
+</div></section>
+
+<section class="band care" id="care"><div class="in">
+  <h2>Allergy and asthma services</h2>
+  <p class="lead">Testing to look for the trigger, and treatment for allergies of the airways, skin, food and medicines.</p>
+  <ul id="svc" data-dyn></ul>
+</div></section>
+
+
+
+<section class="band visit" id="visit"><div class="in two">
+  <div class="arm"><svg viewBox="0 0 520 400" width="100%" role="img" aria-label="Illustration of a skin prick test: small drops on a forearm, one with a raised red reaction">
+    <rect width="520" height="400" fill="#8fd4b4"/><circle cx="420" cy="70" r="150" fill="#a8e0c5"/>
+    <path d="M0 330h520v70H0z" fill="#3d9b73"/><path d="M0 318h520v26H0z" fill="#fff"/>
+    <path d="M0 176c130-26 250-8 350 14 40 8 70-8 104-4 40 4 44 24 14 30 36 4 40 26 6 30 26 8 22 28-8 28 12 12 0 26-22 24-50-2-74-10-104-16C240 268 120 304 0 306z" fill="#d3a17d"/>
+    <path d="M0 270c120 0 230-28 340-14 34 6 60 18 100 18 14 6 12 24-18 24-50-2-74-10-104-16C240 268 120 304 0 306z" fill="#b9835f"/>
+    <path d="M0 160c40-8 74-12 104-14l8 148c-34 8-70 12-112 12z" fill="#1259b8"/><path d="M96 146l16-1 8 148-16 3z" fill="#0c4690"/>
+    <g fill="#5d3a22" font-family="Figtree,sans-serif" font-size="15" font-weight="700"><text x="152" y="204">1</text><text x="190" y="202">2</text><text x="262" y="206">3</text><text x="317" y="214">4</text></g>
+    <circle cx="211" cy="230" r="21" fill="#e5705f"/><circle cx="211" cy="230" r="11" fill="#f7c3ad"/>
+    <g fill="#7ccdf0" stroke="#fff" stroke-width="2"><circle cx="157" cy="231" r="7"/><circle cx="266" cy="232" r="7"/><circle cx="321" cy="238" r="7"/></g>
+    <path d="M211 208V116" stroke="#10243c" stroke-width="2"/><text x="211" y="102" text-anchor="middle" font-family="Figtree,sans-serif" font-size="19" font-weight="700" fill="#10243c">A raised, red spot can suggest an allergy</text></svg></div>
+  <div><h2>Prepare for your visit</h2>
+    <ul><li><b>Bring your medicines.</b> A list, or the strips and inhalers themselves.</li><li><b>Bring earlier reports.</b> Include any past allergy or breathing tests.</li><li><b>Note your symptoms.</b> When they start, how long they last, and what you had eaten, touched or breathed in.</li><li><b>Ask about allergy medicines when you call.</b> Some can affect a skin test. Do not stop a prescribed medicine on your own.</li></ul>
+    <p class="sos"><b>Severe trouble breathing, or swelling of the face or throat?</b> Do not wait for an appointment. Call 999 or go to the nearest hospital emergency department.</p></div>
+</div></section>
+
+<section class="band gal" id="gallery"><div class="in">
+  <div id="vids"><h2>Video gallery</h2>
+    <div class="vid"><div data-dyn><div class="play" id="play"></div><div class="cap" id="vcap"></div></div><ul class="vlist" id="vlist" data-dyn></ul></div></div>
+  <div class="ph" id="phs"><h2>Photo gallery</h2>
+    <p class="none" id="nopic" hidden>Photos will appear here once the chamber adds them.</p>
+    <ul class="pics" id="pics" data-dyn></ul><p style="margin-top:20px"><button type="button" class="btn b" id="allp" hidden>Show all photos</button></p></div>
+</div></section>
+<dialog id="box" aria-label="Photo gallery"><div class="t"><span id="bn" data-dyn></span><div class="n"><button type="button" id="bp">Previous</button><button type="button" id="bx">Next</button><button type="button" id="bc">Close</button></div></div><div class="m"><img id="bi" alt=""></div><p id="bt" data-dyn></p></dialog>
+
+<section class="band book" id="book"><div class="in two">
+  <div><h2>Book an appointment</h2>
+    <p style="margin-top:14px">Choose a time, fill in four details and send. The chamber confirms your appointment.</p>
+    <address><b>The Allergy &amp; Asthma Center</b><br>3rd Floor, Skytouch Rajkush<br>43R/5C West Panthapath, Dhaka 1207<br><a href="https://www.google.com/maps/search/?api=1&amp;query=43R%2F5C+West+Panthapath+Dhaka+1207">Find it on Google Maps</a></address>
+    <p>Prefer to book by phone?</p><a class="tel" href="tel:+8801721868606">01721-868606</a></div>
+  <div class="panel">
+    <p id="demo" hidden>Preview: times are examples, and nothing is booked or sent.</p>
+    <form id="f">
+      <fieldset class="w"><legend>Day</legend><div id="days" class="days" data-dyn></div></fieldset>
+      <fieldset class="w"><legend>Time <span id="len" data-dyn></span></legend><div id="slots" class="slots" data-dyn></div></fieldset>
+      <label class="w"><span>Patient's name</span><input id="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+      <label><span>Age (years)</span><input id="age" required inputmode="numeric" maxlength="3" autocomplete="off"></label>
+      <label><span>Mobile number</span><input id="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="01XXX-XXXXXX"></label>
+      <fieldset class="w"><legend>Patient type</legend><div class="seg"><label><input type="radio" name="type" value="new" required><span>New</span></label><label><input type="radio" name="type" value="old"><span>Old</span></label><label><input type="radio" name="type" value="report"><span>Report</span></label></div></fieldset>
+      <p id="err" class="w er" role="alert" data-dyn hidden></p>
+      <button class="btn w" id="go" data-dyn></button>
+      <small class="w">You will get updates and a reminder by SMS or phone call.</small>
+    </form>
+    <div id="done" tabindex="-1" data-dyn hidden></div>
+  </div>
+</div></section>
+</main>
+<div class="bar"><a class="btn b" href="tel:+8801721868606">Call</a><a class="btn" href="#book">Book now</a></div>
+<footer><div class="in"><p><b>Prof. Dr. Gobinda Chandra Das</b><br>The Allergy &amp; Asthma Center, West Panthapath, Dhaka 1207</p><p>Information on this page is general and does not replace a consultation. <a style="color:#fff" href="https://www.facebook.com/DrGobindaChandraDas/">Facebook page</a></p></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const B={
+"Draft for review. Yellow items need Prof. Das's confirmation before this goes live.":"পর্যালোচনার জন্য খসড়া। প্রকাশের আগে হলুদ অংশগুলো অধ্যাপক দাসকে নিশ্চিত করতে হবে।",
+"Prof. Dr. G. C. Das":"অধ্যাপক ডা. জি সি দাস","Allergy and asthma":"অ্যালার্জি ও অ্যাজমা","Services":"সেবাসমূহ","About":"পরিচিতি","Your visit":"সাক্ষাতের প্রস্তুতি","Contact":"যোগাযোগ","Gallery":"গ্যালারি","Video gallery":"ভিডিও গ্যালারি","Photo gallery":"ছবির গ্যালারি","Photos will appear here once the chamber adds them.":"চেম্বার থেকে ছবি যোগ করা হলে এখানে দেখা যাবে।","Show all photos":"সব ছবি দেখুন","Previous":"আগেরটি","Next":"পরেরটি","Close":"বন্ধ করুন","Play video":"ভিডিও চালান","Photo":"ছবি","Book now":"সিরিয়াল নিন","Main":"প্রধান মেনু","Menu":"মেনু","Language":"ভাষা","Call":"কল করুন",
+"Prof. Dr. Gobinda Chandra Das":"অধ্যাপক ডা. গোবিন্দ চন্দ্র দাস","Allergy and asthma specialist at The Allergy & Asthma Center, West Panthapath, Dhaka":"অ্যালার্জি ও অ্যাজমা বিশেষজ্ঞ, দি অ্যালার্জি অ্যান্ড অ্যাজমা সেন্টার, পশ্চিম পান্থপথ, ঢাকা","MBBS, DCH, MCPS":"এমবিবিএস, ডিসিএইচ, এমসিপিএস",
+"Book an appointment":"অ্যাপয়েন্টমেন্ট নিন","Call 01721-868606":"কল করুন 01721-868606","Chamber details":"চেম্বারের তথ্য","Chamber hours":"চেম্বারের সময়","Experience":"অভিজ্ঞতা","30 years":"৩০ বছর","Chamber address":"চেম্বারের ঠিকানা","Phone":"ফোন",
+"3rd Floor, Skytouch Rajkush, 43R/5C West Panthapath, Dhaka 1207":"থার্ড ফ্লোর, স্কাইটাচ রাজকুশ, ৪৩আর/৫সি পশ্চিম পান্থপথ, ঢাকা ১২০৭",
+"Illustration of lungs with pollen in the air around them":"ফুসফুস ও বাতাসে ভাসমান পরাগরেণুর চিত্র",
+"Photo of Prof. Das goes here":"এখানে অধ্যাপক দাসের ছবি বসবে","About Prof. Das":"অধ্যাপক দাস সম্পর্কে",
+"Prof. Dr. Gobinda Chandra Das specialises in allergy, asthma and clinical immunology, and sees patients at The Allergy & Asthma Center in West Panthapath.":"অধ্যাপক ডা. গোবিন্দ চন্দ্র দাস অ্যালার্জি, অ্যাজমা ও ক্লিনিক্যাল ইমিউনোলজি বিশেষজ্ঞ। পশ্চিম পান্থপথের দি অ্যালার্জি অ্যান্ড অ্যাজমা সেন্টারে রোগী দেখেন।",
+"Prof. Das was the founding head of Allergy and Clinical Immunology at Shaheed Suhrawardy Medical College Hospital, Dhaka.":"ঢাকার শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ হাসপাতালের অ্যালার্জি ও ক্লিনিক্যাল ইমিউনোলজি বিভাগের প্রতিষ্ঠাতা প্রধান ছিলেন।",
+"Qualifications":"শিক্ষাগত যোগ্যতা","Specialisation":"বিশেষায়িত প্রশিক্ষণ","Allergy and asthma (Spain)":"অ্যালার্জি ও অ্যাজমা (স্পেন)","Hospital post":"হাসপাতালের পদ","Retired founding head, Allergy and Clinical Immunology, Shaheed Suhrawardy Medical College Hospital":"অবসরপ্রাপ্ত প্রতিষ্ঠাতা প্রধান, অ্যালার্জি ও ক্লিনিক্যাল ইমিউনোলজি, শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ হাসপাতাল","Memberships":"সদস্যপদ","Fellow, Indian College of Allergy & Applied Immunology":"ফেলো, ইন্ডিয়ান কলেজ অব অ্যালার্জি অ্যান্ড অ্যাপ্লায়েড ইমিউনোলজি","Member, American College of Allergy, Asthma & Immunology":"সদস্য, আমেরিকান কলেজ অব অ্যালার্জি, অ্যাজমা অ্যান্ড ইমিউনোলজি",
+"Allergy and asthma services":"অ্যালার্জি ও অ্যাজমার চিকিৎসাসেবা","Testing to look for the trigger, and treatment for allergies of the airways, skin, food and medicines.":"অ্যালার্জির কারণ খুঁজতে পরীক্ষা এবং শ্বাসতন্ত্র, ত্বক, খাবার ও ওষুধের অ্যালার্জির চিকিৎসা।",
+"Allergy testing":"অ্যালার্জি পরীক্ষা","Tests that help find what is causing your symptoms, such as dust, pollen or certain foods.":"ধুলা, পরাগরেণু বা নির্দিষ্ট খাবারের মতো কোন জিনিসে আপনার উপসর্গ হচ্ছে, তা খুঁজতে সহায়ক পরীক্ষা।",
+"Immunotherapy":"ইমিউনোথেরাপি","Gradual, measured doses of an allergen over time, to reduce the body's reaction to it.":"অ্যালার্জেনের প্রতি শরীরের প্রতিক্রিয়া কমাতে দীর্ঘ সময় ধরে ধাপে ধাপে মাপা মাত্রায় তা প্রয়োগ।",
+"Asthma":"অ্যাজমা (হাঁপানি)","Assessment and long-term control of wheezing, cough and breathlessness.":"শ্বাসে সাঁই সাঁই শব্দ, কাশি ও শ্বাসকষ্টের মূল্যায়ন এবং দীর্ঘমেয়াদি নিয়ন্ত্রণ।",
+"Allergic rhinitis":"অ্যালার্জিক রাইনাইটিস","Care for repeated sneezing, a runny or blocked nose, and itchy eyes.":"বারবার হাঁচি, নাক দিয়ে পানি পড়া বা নাক বন্ধ থাকা এবং চোখ চুলকানোর চিকিৎসা।",
+"Food and drug allergy":"খাবার ও ওষুধের অ্যালার্জি","Finding the food or medicine behind a reaction, and planning how to avoid it safely.":"কোন খাবার বা ওষুধে প্রতিক্রিয়া হচ্ছে তা খুঁজে বের করা এবং নিরাপদে এড়িয়ে চলার পরিকল্পনা।",
+"Eczema and skin allergy":"একজিমা ও ত্বকের অ্যালার্জি","Treatment for itchy, inflamed skin and long-lasting skin allergies.":"ত্বকের চুলকানি, প্রদাহ ও দীর্ঘস্থায়ী অ্যালার্জির চিকিৎসা।","Not sure":"নিশ্চিত নই",
+"A raised, red spot can suggest an allergy":"ফোলা লাল দাগ অ্যালার্জির লক্ষণ হতে পারে","Illustration of a skin prick test: small drops on a forearm, one with a raised red reaction":"স্কিন প্রিক টেস্টের চিত্র: বাহুতে ছোট ফোঁটা, একটিতে ফোলা লাল প্রতিক্রিয়া",
+"Prepare for your visit":"সাক্ষাতের আগে যা করবেন","Bring your medicines.":"ওষুধ সঙ্গে আনুন।","A list, or the strips and inhalers themselves.":"ওষুধের তালিকা, অথবা ওষুধের পাতা ও ইনহেলার।","Bring earlier reports.":"আগের রিপোর্ট আনুন।","Include any past allergy or breathing tests.":"আগের অ্যালার্জি বা শ্বাসের পরীক্ষার রিপোর্ট থাকলে সেগুলোও আনুন।","Note your symptoms.":"উপসর্গ লিখে রাখুন।","When they start, how long they last, and what you had eaten, touched or breathed in.":"কখন শুরু হয়, কতক্ষণ থাকে এবং তার আগে কী খেয়েছেন, ছুঁয়েছেন বা কীসের সংস্পর্শে এসেছেন।","Ask about allergy medicines when you call.":"অ্যালার্জির ওষুধ খেলে আগে ফোনে জেনে নিন।","Some can affect a skin test. Do not stop a prescribed medicine on your own.":"কিছু ওষুধ ত্বকের পরীক্ষার ফলে প্রভাব ফেলতে পারে। নিজে থেকে কোনো প্রেসক্রিপশনের ওষুধ বন্ধ করবেন না।",
+"Severe trouble breathing, or swelling of the face or throat?":"তীব্র শ্বাসকষ্ট, অথবা মুখ বা গলা ফুলে গেছে?","Do not wait for an appointment. Call 999 or go to the nearest hospital emergency department.":"অ্যাপয়েন্টমেন্টের জন্য অপেক্ষা করবেন না। ৯৯৯ নম্বরে কল করুন বা নিকটস্থ হাসপাতালের জরুরি বিভাগে যান।",
+"Choose a time, fill in four details and send. The chamber confirms your appointment.":"সময় বেছে চারটি তথ্য দিয়ে পাঠান। চেম্বার অ্যাপয়েন্টমেন্ট নিশ্চিত করবে।","Age (years)":"বয়স (বছর)","Patient type":"রোগীর ধরন","New":"নতুন","Old":"পুরাতন","Report":"রিপোর্ট","You will get updates and a reminder by SMS or phone call.":"এসএমএস বা ফোন কলে তথ্য ও রিমাইন্ডার পাবেন।","Book for":"বুক করুন:","Enter the age in years, from 0 to 120.":"বয়স বছরে লিখুন, ০ থেকে ১২০।","Choose the patient type.":"রোগীর ধরন বাছুন।","Choose a time first.":"আগে একটি সময় বাছুন।","We have your request":"আপনার অনুরোধ পেয়েছি","The chamber will confirm it soon. You can follow it on your appointment page.":"চেম্বার শীঘ্রই নিশ্চিত করবে। আপনার অ্যাপয়েন্টমেন্টের পাতায় অবস্থা দেখতে পারবেন।","request received":"অনুরোধ প্রাপ্তি","The Allergy & Asthma Center":"দি অ্যালার্জি অ্যান্ড অ্যাজমা সেন্টার","3rd Floor, Skytouch Rajkush":"থার্ড ফ্লোর, স্কাইটাচ রাজকুশ","43R/5C West Panthapath, Dhaka 1207":"৪৩আর/৫সি পশ্চিম পান্থপথ, ঢাকা ১২০৭","Find it on Google Maps":"গুগল ম্যাপে দেখুন","Prefer to book by phone?":"ফোনে সিরিয়াল নিতে চান?",
+"Preview: times are examples, and nothing is booked or sent.":"প্রিভিউ: সময়গুলো নমুনা। কোনো বুকিং বা বার্তা পাঠানো হবে না।","Choose a time":"সময় বাছুন","Your details":"আপনার তথ্য","Booked":"নিশ্চিত","Day":"দিন","Time":"সময়","Continue":"পরবর্তী ধাপ","Change":"পরিবর্তন","Patient's name":"রোগীর নাম","Mobile number":"মোবাইল নম্বর","Reason for visit":"সাক্ষাতের কারণ","Message language":"বার্তার ভাষা","Anything to add (optional)":"আর কিছু জানাতে চান? (ঐচ্ছিক)","Remind me by":"যেভাবে মনে করিয়ে দেব","SMS":"এসএমএস","Voice call":"ভয়েস কল","Confirm appointment":"অ্যাপয়েন্টমেন্ট নিশ্চিত করুন","Booking…":"বুকিং হচ্ছে…",
+"The Allergy & Asthma Center, West Panthapath, Dhaka 1207":"দি অ্যালার্জি অ্যান্ড অ্যাজমা সেন্টার, পশ্চিম পান্থপথ, ঢাকা ১২০৭","Information on this page is general and does not replace a consultation.":"এই পাতার তথ্য সাধারণ ধারণার জন্য, এটি চিকিৎসকের পরামর্শের বিকল্প নয়।","Facebook page":"ফেসবুক পেজ",
+"Sunday":"রবিবার","Monday":"সোমবার","Tuesday":"মঙ্গলবার","Wednesday":"বুধবার","Thursday":"বৃহস্পতিবার","Friday":"শুক্রবার","Saturday":"শনিবার"," to ":" থেকে ",
+"Next open time":"পরবর্তী খালি সময়","Book this":"এটি নিন","No open times right now":"এখন কোনো সময় খালি নেই","Please call 01721-868606.":"অনুগ্রহ করে 01721-868606 নম্বরে কল করুন।","open":"টি খালি","Full":"পূর্ণ","minutes each":"মিনিট করে","Morning":"সকাল","Afternoon":"দুপুর ও বিকাল","Evening":"সন্ধ্যা ও রাত","Loading open times…":"খালি সময় লোড হচ্ছে…",
+"Your appointment is booked":"আপনার অ্যাপয়েন্টমেন্ট নিশ্চিত হয়েছে","Booking code":"বুকিং কোড","reminder":"রিমাইন্ডার","confirmation":"নিশ্চিতকরণ","Being sent now":"এখন পাঠানো হচ্ছে","Not available yet. Please keep your code.":"এখনো চালু হয়নি। কোডটি লিখে রাখুন।","View, change or cancel":"দেখুন, পরিবর্তন বা বাতিল করুন","Book another":"আরেকটি নিন","Keep that page's link. It shows live updates about your appointment.":"ওই পাতার লিংকটি রেখে দিন। সেখানে অ্যাপয়েন্টমেন্টের সর্বশেষ তথ্য দেখা যাবে।",
+"That time has just been taken. Please choose another.":"সময়টি এইমাত্র অন্য কেউ নিয়েছেন। আরেকটি সময় বাছুন।","That time is no longer open. Please choose another.":"সময়টি আর খালি নেই। আরেকটি সময় বাছুন।","Enter a Bangladeshi mobile number, such as 01712-345678.":"সঠিক বাংলাদেশি মোবাইল নম্বর দিন, যেমন 01712-345678।","Enter the patient's name.":"রোগীর নাম লিখুন।","This number already has 3 upcoming appointments. Please call the chamber to add more.":"এই নম্বরে ইতিমধ্যে ৩টি অ্যাপয়েন্টমেন্ট আছে। আরও নিতে চেম্বারে ফোন করুন।","Too many tries. Please wait an hour, or call the chamber.":"অনেকবার চেষ্টা করা হয়েছে। এক ঘণ্টা পরে চেষ্টা করুন বা চেম্বারে ফোন করুন।","Something went wrong. Please call the chamber.":"সমস্যা হয়েছে। অনুগ্রহ করে চেম্বারে ফোন করুন।","Could not connect. Please try again or call 01721-868606.":"সংযোগ হয়নি। আবার চেষ্টা করুন বা 01721-868606 নম্বরে কল করুন।"};
+/* ---- Bangla and English: English stays in the page, B holds the Bangla ---- */
+const store={get(){try{return localStorage.getItem('lang')}catch{}},set(v){try{localStorage.setItem('lang',v)}catch{}}};
+let lang=store.get()||(/^bn/.test(navigator.language)?'bn':'en');const orig=new WeakMap(),norm=s=>s.replace(/\s+/g,' ').trim();
+const T=s=>lang==='bn'?B[s]||s:s,num=x=>lang==='bn'?String(x).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]):String(x),loc=()=>lang==='bn'?'bn-BD':'en-GB';
+const t12=t=>{const h=+t.slice(0,2),c=`${h%12||12}:${t.slice(3)}`;return lang==='bn'?`${h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত'} ${num(c)}`:`${c} ${h<12?'AM':'PM'}`};
+const dt=(d,o)=>new Date(d+'T12:00Z').toLocaleDateString(loc(),{timeZone:'UTC',...o}),long={weekday:'long',day:'numeric',month:'long'};
+const when=ms=>{const x=new Date(ms+216e5).toISOString();return`${dt(x.slice(0,10),{day:'numeric',month:'long'})}, ${t12(x.slice(11,16))}`};
+function translate(){document.documentElement.lang=lang;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,[data-dyn]')?2:1});
+while(w.nextNode()){const n=w.currentNode;if(!n.data.trim())continue;if(!orig.has(n))orig.set(n,n.data);const o=orig.get(n),v=B[norm(o)];n.data=lang==='bn'&&v?(/^\s/.test(o)?' ':'')+v+(/\s$/.test(o)?' ':''):o}
+document.querySelectorAll('[aria-label]:not([data-dyn] *)').forEach(e=>{e.dataset.al??=e.getAttribute('aria-label');e.setAttribute('aria-label',T(e.dataset.al))});
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
+const setLang=(l,f)=>{lang=l;store.set(l);translate();f()};
+const S=[
+['Allergy testing','Tests that help find what is causing your symptoms, such as dust, pollen or certain foods.','<path d="M14 4h8v18a4 4 0 0 1-8 0zM12 4h12M14 14h8M28 24q4 5 0 8-4-3 0-8z"/>'],
+['Immunotherapy','Gradual, measured doses of an allergen over time, to reduce the body\'s reaction to it.','<path d="M22 6l8 8M26 10l-4 4M12 16l8 8 6-6-8-8zM12 24l-8 8M15 19l2 2"/>'],
+['Asthma','Assessment and long-term control of wheezing, cough and breathlessness.','<path d="M18 4v11M18 15l-5 4M18 15l5 4M14 12C8 12 4 22 5 30c5 2 9-1 9-4zM22 12c6 0 10 10 9 18-5 2-9-1-9-4z"/>'],
+['Allergic rhinitis','Care for repeated sneezing, a runny or blocked nose, and itchy eyes.','<path d="M16 4c0 8-8 14-8 20 0 5 6 6 9 3 4 3 9 1 8-4M28 8h4M28 14h5M27 20h5"/>'],
+['Food and drug allergy','Finding the food or medicine behind a reaction, and planning how to avoid it safely.','<path d="M8 4v10a4 4 0 0 0 8 0V4M12 4v28M21 22l8-8a4 4 0 0 1 5 5l-8 8a4 4 0 0 1-5-5zM25 18l5 5"/>'],
+['Eczema and skin allergy','Treatment for itchy, inflamed skin and long-lasting skin allergies.','<path d="M4 12q7-5 14 0t14 0M4 22q7-5 14 0t14 0M10 30h.1M18 29h.1M26 30h.1M12 5h.1M24 5h.1"/>']];
+/* ---- gallery ---- */
+let G={photos:[],portrait:'',videos:[
+  { yt: 'JG_JHum3oQY', bn: 'রাঙা সকাল অনুষ্ঠানে সাক্ষাৎকার', en: 'Interview on Ranga Shokal', by: 'Maasranga Television' },
+  { yt: '30Zjh-RmNfw', bn: 'অ্যালার্জিক অ্যাজমা থেকে বাঁচার উপায়', en: 'How to protect yourself from allergic asthma', by: 'UniMed UniHealth Pharmaceuticals' },
+  { yt: 'cNRKeGDd0u4', bn: 'এলার্জি এবং এ্যাজমা রোগের কারন লক্ষণ ও প্রতিকার', en: 'Allergy and asthma: causes, symptoms and care', by: 'Prof. Dr. Gobinda Chandra Das' },
+  { yt: 'uYtPjb7M2b4', bn: 'অ্যালার্জির প্রতিকারে কী করবেন?', en: 'What to do about allergies', by: 'NTV' },
+  { yt: 'W0pI6ldkIHY', bn: 'কি কি পদ্ধতিতে এলার্জি পরীক্ষা করা হয়?', en: 'How allergies are tested', by: 'Boishakhi TV' }].map(v=>({...v,ref:v.yt}))},vi=0,playing=false,more=false,pi=0;
+const cap=m=>(lang==='bn'?m.bn||m.en:m.en||m.bn)||'',thumb=(r,k)=>`https://i.ytimg.com/vi/${encodeURIComponent(r)}/${k}.jpg`,src=m=>'/media/'+encodeURIComponent(m.ref);
+function videos(){const v=G.videos[vi];$('vids').hidden=!v;if(!v)return;const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.ref),face=`<img src="${thumb(v.ref,'hqdefault')}" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></i>`,lab=esc(T('Play video')+': '+cap(v));
+if(!playing){$('play').innerHTML=location.protocol==='file:'?`<a href="${u}" target="_blank" rel="noopener" aria-label="${lab}">${face}</a>`:`<button type="button" aria-label="${lab}">${face}</button>`}
+$('vcap').innerHTML=`<h3>${esc(cap(v))}</h3><p>${esc(v.by)}</p>`;
+$('vlist').innerHTML=G.videos.map((x,i)=>`<li><button type="button" data-i="${i}" aria-current="${i===vi}"><img src="${thumb(x.ref,'mqdefault')}" alt="" loading="lazy"><span>${esc(cap(x))}<small>${esc(x.by)}</small></span></button></li>`).join('')}
+function start(){playing=true;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(G.videos[vi].ref)+'?autoplay=1&rel=0';f.title=cap(G.videos[vi]);f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('play').replaceChildren(f);f.focus()}
+$('play').onclick=e=>{if(e.target.closest('button'))start()};
+$('vlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;vi=+b.dataset.i;playing=false;videos();if(location.protocol!=='file:')start();if(innerWidth<821)$('vids').scrollIntoView()};
+function photos(){const p=G.photos,n=more?p.length:9;$('phs').hidden=!p.length&&!document.body.classList.contains('draft');$('nopic').hidden=!!p.length;$('allp').hidden=p.length<=n;$('pics').className='pics'+(p.length>4?' lots':'');
+$('pics').innerHTML=p.slice(0,n).map((m,i)=>`<li><button type="button" data-i="${i}" aria-label="${esc(cap(m)||T('Photo')+' '+num(i+1))}"><img src="${src(m)}" alt="" loading="lazy"></button></li>`).join('');
+const f=document.querySelector('.photo');if(G.portrait){let i=f.querySelector('img');if(!i){i=new Image();f.replaceChildren(i)}const u='/media/'+encodeURIComponent(G.portrait);if(i.getAttribute('src')!==u)i.src=u;i.alt=T('Prof. Dr. Gobinda Chandra Das')}}
+function pic(i){const p=G.photos;pi=(i+p.length)%p.length;const m=p[pi];$('bi').src=src(m);$('bi').alt=cap(m)||T('Photo');$('bt').textContent=cap(m);$('bn').textContent=num(pi+1)+' / '+num(p.length);$('bp').hidden=$('bx').hidden=p.length<2}
+$('pics').onclick=e=>{const b=e.target.closest('button');if(b){pic(+b.dataset.i);$('box').showModal()}};$('allp').onclick=()=>{more=true;photos()};
+$('bp').onclick=()=>pic(pi-1);$('bx').onclick=()=>pic(pi+1);$('bc').onclick=()=>$('box').close();$('box').onkeydown=e=>{if(e.key==='ArrowLeft')pic(pi-1);if(e.key==='ArrowRight')pic(pi+1)};
+let tx=0;$('box').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('box').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)pic(pi+(d<0?1:-1))});
+const gal=()=>{videos();photos()};
+/* ---- booking ---- */
+const demo=location.protocol==='file:',WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const HOURS={0:['17:00','21:00'],1:['17:00','21:00'],2:['17:00','21:00'],3:['17:00','21:00'],6:['09:00','15:00']};
+function sample(){const out=[],now=Date.now()+216e5;for(let i=1;i<22;i++){const d=new Date(now+i*864e5).toISOString().slice(0,10),h=HOURS[new Date(d+'T00:00Z').getUTCDay()];if(!h)continue;const s=[];for(let m=parseInt(h[0])*60,k=0;m<parseInt(h[1])*60;m+=20,k++)if((k*7+i)%3)s.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));out.push({date:d,slots:i===4?[]:s})}return{days:out,hours:HOURS,slot:20}}
+async function api(p,b){let r;try{r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{})}catch{throw Error('Could not connect. Please try again or call 01721-868606.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error||'Could not connect. Please try again or call 01721-868606.'),{s:r.status});return j}
+let data,day,time,step=1,last,down=false,picked=false;
+function hours(h){const g=[];for(const i of[6,0,1,2,3,4,5]){if(!h[i])continue;const v=h[i].join('-'),l=g.at(-1);if(l&&l.v===v&&(l.b+1)%7===i)l.b=i;else g.push({a:i,b:i,v})}
+$('hrs').innerHTML=g.map(x=>{const[o,c]=x.v.split('-').map(t=>t12(t).replace(/:(00|০০)/,lang==='bn'?'টা':''));return`<div><dt>${T(WD[x.a])}${x.a===x.b?'':T(' to ')+T(WD[x.b])}</dt><dd><span class="check">${o}${T(' to ')}${c}</span></dd></div>`}).join('')}
+const next=()=>data?.days.find(d=>d.slots.length);
+function draw(){
+$('svc').innerHTML=S.map(s=>`<li><div class="ic"><svg viewBox="0 0 36 36" aria-hidden="true">${s[2]}</svg></div><h3>${T(s[0])}</h3><p>${T(s[1])}</p></li>`).join('');
+hours(data?.hours||HOURS);const n=next();
+$('next').innerHTML=n?`<div><small>${T('Next open time')}</small><b>${dt(n.date,long)}, ${t12(n.slots[0])}</b></div><button type="button" class="btn" id="take">${T('Book this')}</button>`:`<div><b>${T(data||down?'No open times right now':'Loading open times…')}</b>${data||down?`<small>${T('Please call 01721-868606.')}</small>`:''}</div>`;
+if(n)$('take').onclick=()=>{day=n.date;time=n.slots[0];picked=true;go(1);$('book').scrollIntoView()};
+$('len').textContent=data?`(${num(data.slot)} ${T('minutes each')})`:'';
+const x=$('days').scrollLeft;$('days').innerHTML=data?data.days.map(d=>`<button type="button" data-d="${d.date}" aria-pressed="${d.date===day}" ${d.slots.length?'':'disabled'}><small>${dt(d.date,{weekday:'short'})}</small>${dt(d.date,{day:'numeric',month:'short'})}<small>${d.slots.length?num(d.slots.length)+(lang==='bn'?'':' ')+T('open'):T('Full')}</small></button>`).join('')||`<p>${T('Please call 01721-868606.')}</p>`:`<p>${T(down?'Could not connect. Please try again or call 01721-868606.':'Loading open times…')}</p>`;$('days').scrollLeft=x;
+const o=data?.days.find(d=>d.date===day)?.slots||[],G=[['Morning',0,12],['Afternoon',12,17],['Evening',17,24]];
+$('slots').innerHTML=G.map(([l,a,b])=>{const q=o.filter(t=>+t.slice(0,2)>=a&&+t.slice(0,2)<b);return q.length?`<div class="grp"><p>${T(l)}</p><div class="g">${q.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===time}">${lang==='bn'?num(`${+t.slice(0,2)%12||12}:${t.slice(3)}`):t12(t)}</button>`).join('')}</div></div>`:''}).join('');
+if(!$('go').dataset.busy){$('go').disabled=!time;$('go').textContent=time?`${T('Book for')} ${dt(day,{weekday:'short',day:'numeric',month:'short'})}, ${t12(time)}`:T('Choose a time')}
+$('f').hidden=step!==1;$('done').hidden=step!==3;if(step===3)show();if(!$('err').hidden)$('err').textContent=T($('err').dataset.m)}
+function go(n){step=n;fail('');draw()}
+const fail=m=>{$('err').hidden=!m;if(m){$('err').dataset.m=m;$('err').textContent=T(m)}};
+async function load(){try{data=demo?data||sample():await api('/api/days');down=false}catch(e){down=!data;draw();return}
+const o=data.days.find(d=>d.date===day);if(!o||!o.slots.length)day=next()?.date;
+let lost=false;if(time&&!data.days.find(d=>d.date===day)?.slots.includes(time)){lost=picked;time=null;picked=false}
+if(!time)time=data.days.find(d=>d.date===day)?.slots[0]||null;draw();if(lost&&step===1)fail('That time has just been taken. Please choose another.')}
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){if(day!==b.dataset.d){day=b.dataset.d;time=data.days.find(d=>d.date===day).slots[0]}picked=true;fail('');draw();$('days').querySelector('[aria-pressed=true]').focus()}};
+$('slots').onclick=e=>{const b=e.target.closest('button');if(b){time=b.dataset.t;picked=true;fail('');draw();$('slots').querySelector('[aria-pressed=true]').focus()}};
+function show(){const{a,b}=last,L=a.notices.filter(n=>n.channel!=='online').map(n=>{const on=n.channel==='sms'?a.smsOn:a.voiceOn;return`<li><b>${T(n.channel==='sms'?'SMS':'Voice call')} ${T(n.kind==='reminder'?'reminder':n.kind==='received'?'request received':'confirmation')}</b>${on?(n.kind==='reminder'?when(n.due):T('Being sent now')):T('Not available yet. Please keep your code.')}</li>`}).join('');
+$('done').innerHTML=`<h3>${T(a.status==='pending'?'We have your request':'Your appointment is booked')}</h3><p class="big">${dt(b.date,long)}, ${t12(b.time)}</p><p>${esc(b.name)}<br>${T('Booking code')}: <b>${esc(a.code)}</b></p>${a.status==='pending'?`<p style="margin-top:10px">${T('The chamber will confirm it soon. You can follow it on your appointment page.')}</p>`:''}<ul>${L}</ul><div class="acts">${demo?'':`<a class="btn b" href="${esc(a.link)}">${T('View, change or cancel')}</a>`}<button type="button" class="btn" id="again">${T('Book another')}</button></div>${demo?'':`<p style="margin-top:14px">${T("Keep that page's link. It shows live updates about your appointment.")}</p>`}`;
+$('again').onclick=()=>{$('f').reset();time=null;picked=false;step=1;load()}}
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(!time)return fail('Choose a time first.');
+const b={date:day,time,name:$('name').value.trim(),age:$('age').value,phone:$('phone').value,type:document.querySelector('[name=type]:checked')?.value,lang};
+fail('');$('go').dataset.busy=1;$('go').disabled=true;$('go').textContent=T('Booking…');let bad,gone;
+try{const a=demo?{code:'SAMPLE',status:'pending',notices:[{channel:'sms',kind:'received'}],smsOn:true,voiceOn:true}:await api('/api/book',b);last={a,b}}catch(x){bad=x.message;gone=x.s===409}
+delete $('go').dataset.busy;if(bad){if(gone){time=null;picked=false;await load()}else draw();return fail(bad)}
+go(3);$('done').focus({preventScroll:true});$('book').scrollIntoView()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l,()=>{draw();gal()})});
+const nav=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};$('menu').onclick=()=>nav(!$('nav').classList.contains('open'));$('nav').onclick=()=>nav(false);addEventListener('keydown',e=>e.key==='Escape'&&nav(false));
+$('demo').hidden=!demo;translate();draw();load();gal();if(!demo)api('/api/gallery').then(g=>{G=g;gal()}).catch(()=>{});
+if(!demo)setInterval(()=>{if(!document.hidden&&step<3&&!$('go').dataset.busy)load()},30000);
+}</script>
+</body></html>
