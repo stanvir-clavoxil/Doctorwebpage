@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prof. Dr. Gobinda Chandra Das</title>
-<meta name="description" content="Prof. Dr. Gobinda Chandra Das, allergy and asthma specialist. The Allergy & Asthma Center, West Panthapath, Dhaka. Call 01721-868606 for an appointment.">
+<meta name="description" content="Prof. Dr. Gobinda Chandra Das, allergy and asthma specialist. The Allergy & Asthma Center, West Panthapath, Dhaka. Request an appointment or call 01721-868606.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <style>
@@ -126,7 +126,7 @@ footer{background:var(--navy);color:#c8dcf0;padding:34px max(5vw,16px);font-size
       <g id="h"><path d="M186 112C166 66 128 70 104 118 78 172 66 238 80 262c12 18 62 8 92-18 18-16 18-84 14-132z" fill="url(#l)" stroke="#c9f7ff" stroke-width="2"/><path d="M200 104q-4 26-34 42M166 146q-28 10-46 46M166 146q-10 34-34 80M148 158q-22-6-32-22M140 208q-22 6-40 32M150 186q12 14 8 44" fill="none" stroke="#f3fdff" stroke-width="5" stroke-linecap="round"/></g></defs>
       <rect width="400" height="316" fill="url(#g)"/><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 400 0)"/><path d="M200 26v84" stroke="#f3fdff" stroke-width="17" stroke-linecap="round"/><path d="M200 30v76" stroke="#2f94cf" stroke-width="13" stroke-dasharray="3 8"/>
       <path d="M42 62Q120 6 190 24M360 74Q290 4 212 22" fill="none" stroke="#ffd87a" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
-      <use href="#p" transform="translate(40 66) scale(1.5)"/><use href="#p" transform="translate(362 78) scale(1.25)"/><use href="#p" transform="translate(120 32) scale(.7)"/><use href="#p" transform="translate(290 34) scale(.8)"/><use href="#p" transform="translate(36 208) scale(.75)"/><use href="#p" transform="translate(368 236)"/></svg></div><div class="next"><div><small>For an appointment</small><b>01721-868606</b></div><a class="btn" data-sms href="sms:+8801721868606">Send an SMS</a></div></div>
+      <use href="#p" transform="translate(40 66) scale(1.5)"/><use href="#p" transform="translate(362 78) scale(1.25)"/><use href="#p" transform="translate(120 32) scale(.7)"/><use href="#p" transform="translate(290 34) scale(.8)"/><use href="#p" transform="translate(36 208) scale(.75)"/><use href="#p" transform="translate(368 236)"/></svg></div><div class="next"><div><small>For an appointment</small><b>01721-868606</b></div><a class="btn" href="#book">Book now</a></div></div>
 </div></section>
 <section class="info" aria-label="Chamber details"><div class="in">
   <div><h2>Chamber hours</h2><dl id="hrs" data-dyn></dl><p style="margin-top:8px">Please call before you come.</p></div>
@@ -186,25 +186,41 @@ footer{background:var(--navy);color:#c8dcf0;padding:34px max(5vw,16px);font-size
 
 <section class="band book" id="book"><div class="in two">
   <div><h2>Book an appointment</h2>
-    <p style="margin-top:14px">Call or send an SMS to the chamber. Your appointment is set only when the chamber confirms it.</p>
+    <p style="margin-top:14px">Fill in the form and send it by SMS. Your appointment is set only when the chamber confirms it.</p>
     <address><b>The Allergy &amp; Asthma Center</b><br>3rd Floor, Skytouch Rajkush<br>43R/5C West Panthapath, Dhaka 1207<br><a href="https://www.google.com/maps/search/?api=1&amp;query=43R%2F5C+West+Panthapath+Dhaka+1207">Find it on Google Maps</a></address>
-    </div>
+    <p>Prefer to book by phone?</p><a class="tel" href="tel:+8801721868606">01721-868606</a></div>
   <div class="panel">
-    <h3>Call the chamber</h3><a class="tel" href="tel:+8801721868606">01721-868606</a>
-    <p style="margin:14px 0 8px"><b>Keep these ready</b></p>
-    <ul style="margin:0 0 22px;padding-left:22px"><li>Patient's name and age</li><li>Mobile number</li><li>New patient, old patient or report</li><li>The day you prefer</li></ul>
-    <div class="acts" style="margin-top:0"><a class="btn" href="tel:+8801721868606">Call now</a><a class="btn b" data-sms href="sms:+8801721868606">Send an SMS</a></div>
+    <form id="f" novalidate>
+      <label class="w"><span>Patient's name</span><input id="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+      <label><span>Age (years)</span><input id="age" required inputmode="numeric" maxlength="3" autocomplete="off"></label>
+      <label><span>Mobile number</span><input id="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="01XXX-XXXXXX"></label>
+      <fieldset class="w"><legend>Patient type</legend><div class="seg"><label><input type="radio" name="type" value="new" required><span>New</span></label><label><input type="radio" name="type" value="old"><span>Old</span></label><label><input type="radio" name="type" value="report"><span>Report</span></label></div></fieldset>
+      <label class="w"><span>Preferred day</span><select id="day" data-dyn></select></label>
+      <p id="err" class="w er" role="alert" data-dyn hidden></p>
+      <button class="btn w" id="go">Request appointment</button>
+      <small class="w">Your message app opens with the request written. Your SMS charge applies.</small>
+    </form>
+    <div id="done" tabindex="-1" hidden>
+      <h3>Last step: send the message</h3>
+      <p style="margin:10px 0">Press Send in your message app. The chamber gets your request only after that, and will contact you to confirm.</p>
+      <p id="msg" data-dyn style="background:#e6f3fb;border-radius:14px;padding:14px 16px;white-space:pre-line;overflow-wrap:anywhere"></p>
+      <div class="acts" style="margin-top:18px"><a class="btn" id="sms">Open SMS</a><button type="button" class="btn b" id="copy" data-dyn></button></div>
+      <p style="margin-top:14px">On a computer? Copy the message and send it from your phone to 01721-868606, or call.</p>
+      <button type="button" class="link" id="edit">Change details</button>
+    </div>
   </div>
 </div></section>
 </main>
-<div class="bar"><a class="btn b" href="tel:+8801721868606">Call</a><a class="btn" data-sms href="sms:+8801721868606">Send an SMS</a></div>
+<div class="bar"><a class="btn b" href="tel:+8801721868606">Call</a><a class="btn" href="#book">Book now</a></div>
 <footer><div class="in"><p><b>Prof. Dr. Gobinda Chandra Das</b><br>The Allergy &amp; Asthma Center, West Panthapath, Dhaka 1207</p><p>Information on this page is general and does not replace a consultation. <a style="color:#fff" href="https://www.facebook.com/DrGobindaChandraDas/">Facebook page</a></p></div></footer>
 <script>{
 const $=i=>document.getElementById(i);
 const B={
-"Please call before you come.":"আসার আগে অনুগ্রহ করে ফোন করুন।","For an appointment":"অ্যাপয়েন্টমেন্টের জন্য","Send an SMS":"এসএমএস পাঠান","Call now":"এখনই কল করুন","Call the chamber":"চেম্বারে ফোন করুন",
-"Call or send an SMS to the chamber. Your appointment is set only when the chamber confirms it.":"চেম্বারে কল করুন বা এসএমএস পাঠান। চেম্বার নিশ্চিত করলেই অ্যাপয়েন্টমেন্ট চূড়ান্ত হবে।",
-"Keep these ready":"এই তথ্যগুলো হাতের কাছে রাখুন","Patient's name and age":"রোগীর নাম ও বয়স","New patient, old patient or report":"নতুন রোগী, পুরাতন রোগী, নাকি রিপোর্ট","The day you prefer":"যে দিন আসতে চান",
+"Please call before you come.":"আসার আগে অনুগ্রহ করে ফোন করুন।","For an appointment":"অ্যাপয়েন্টমেন্টের জন্য","Fill in the form and send it by SMS. Your appointment is set only when the chamber confirms it.":"ফর্মটি পূরণ করে এসএমএসে পাঠান। চেম্বার নিশ্চিত করলেই অ্যাপয়েন্টমেন্ট চূড়ান্ত হবে।",
+"Appointment request":"অ্যাপয়েন্টমেন্টের অনুরোধ","Preferred day":"যে দিন আসতে চান","Choose a day":"দিন বাছুন","Choose a day.":"একটি দিন বাছুন।","Request appointment":"অ্যাপয়েন্টমেন্টের অনুরোধ করুন","Your message app opens with the request written. Your SMS charge applies.":"আপনার মেসেজ অ্যাপে অনুরোধটি লেখা অবস্থায় খুলবে। এসএমএসের স্বাভাবিক খরচ লাগবে।",
+"Last step: send the message":"শেষ ধাপ: মেসেজটি পাঠান","Press Send in your message app. The chamber gets your request only after that, and will contact you to confirm.":"মেসেজ অ্যাপে Send চাপুন। এরপরই চেম্বার আপনার অনুরোধ পাবে এবং নিশ্চিত করতে যোগাযোগ করবে।",
+"Open SMS":"এসএমএস খুলুন","Open WhatsApp":"হোয়াটসঅ্যাপ খুলুন","Copy message":"মেসেজ কপি করুন","Copied":"কপি হয়েছে","Change details":"তথ্য পরিবর্তন করুন",
+"On a computer? Copy the message and send it from your phone to 01721-868606, or call.":"কম্পিউটারে আছেন? মেসেজটি কপি করে ফোন থেকে 01721-868606 নম্বরে পাঠান, অথবা কল করুন।",
 "Founding head, Allergy and Clinical Immunology, Shaheed Suhrawardy Medical College Hospital":"প্রতিষ্ঠাতা প্রধান, অ্যালার্জি ও ক্লিনিক্যাল ইমিউনোলজি, শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ হাসপাতাল",
 "Draft for review. Yellow items need Prof. Das's confirmation before this goes live.":"পর্যালোচনার জন্য খসড়া। প্রকাশের আগে হলুদ অংশগুলো অধ্যাপক দাসকে নিশ্চিত করতে হবে।",
 "Prof. Dr. G. C. Das":"অধ্যাপক ডা. জি সি দাস","Allergy and asthma":"অ্যালার্জি ও অ্যাজমা","Services":"সেবাসমূহ","About":"পরিচিতি","Your visit":"সাক্ষাতের প্রস্তুতি","Contact":"যোগাযোগ","Gallery":"গ্যালারি","Video gallery":"ভিডিও গ্যালারি","Photo gallery":"ছবির গ্যালারি","Photos will appear here once the chamber adds them.":"চেম্বার থেকে ছবি যোগ করা হলে এখানে দেখা যাবে।","Show all photos":"সব ছবি দেখুন","Previous":"আগেরটি","Next":"পরেরটি","Close":"বন্ধ করুন","Play video":"ভিডিও চালান","Photo":"ছবি","Book now":"সিরিয়াল নিন","Main":"প্রধান মেনু","Menu":"মেনু","Language":"ভাষা","Call":"কল করুন",
@@ -284,8 +300,18 @@ $('hrs').innerHTML=g.map(x=>{const[o,c]=x.v.split('-').map(t=>t12(t).replace(/:(
 function draw(){
 $('svc').innerHTML=S.map(s=>`<li><div class="ic"><svg viewBox="0 0 36 36" aria-hidden="true">${s[2]}</svg></div><h3>${T(s[0])}</h3><p>${T(s[1])}</p></li>`).join('');
 hours(HOURS);
-const m=lang==='bn'?'অ্যাপয়েন্টমেন্ট চাই। রোগীর নাম: , বয়স: , ধরন (নতুন/পুরাতন/রিপোর্ট): , পছন্দের দিন: ':'Appointment request. Name: , Age: , Type (New/Old/Report): , Preferred day: ';
-document.querySelectorAll('[data-sms]').forEach(a=>a.href='sms:+8801721868606?body='+encodeURIComponent(m))}
+const o=$('day').value,now=Date.now()+216e5;$('day').innerHTML='<option value="">'+T('Choose a day')+'</option>';
+for(let i=0;i<15;i++){const d=new Date(now+i*864e5).toISOString(),h=HOURS[new Date(d.slice(0,10)+'T00:00Z').getUTCDay()];if(!h||!i&&d.slice(11,16)>=h[1])continue;$('day').add(new Option(dt(d.slice(0,10),long),d.slice(0,10)))}
+$('day').value=o;if($('day').selectedIndex<0)$('day').value='';$('copy').textContent=T('Copy message');if(!$('err').hidden)$('err').textContent=T($('err').dataset.m);if(req)write()}
+let req;const fail=m=>{$('err').hidden=!m;$('err').dataset.m=m;$('err').textContent=T(m)},latin=v=>v.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
+function write(){const K={new:'New',old:'Old',report:'Report'},m=[T('Appointment request'),T('Patient\'s name')+': '+req.name,T('Age (years)')+': '+num(req.age),T('Mobile number')+': '+req.phone,T('Patient type')+': '+T(K[req.type]),T('Preferred day')+': '+dt(req.day,long)].join('\n'),e=encodeURIComponent(m);
+$('msg').textContent=m;$('copy').textContent=T('Copy message');$('sms').href='sms:+8801721868606?body='+e;if($('wa'))$('wa').href='https://wa.me/?text='+e}
+$('f').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim(),a=latin($('age').value.trim()),phone=latin($('phone').value).replace(/[\s()-]/g,'').replace(/^(\+?88|0088)(?=01)/,''),type=document.querySelector('[name=type]:checked')?.value,day=$('day').value;
+const bad=name.length<2?['Enter the patient\'s name.','name']:!/^\d{1,3}$/.test(a)||+a>120?['Enter the age in years, from 0 to 120.','age']:!/^01[3-9]\d{8}$/.test(phone)?['Enter a Bangladeshi mobile number, such as 01712-345678.','phone']:!type?['Choose the patient type.']:!day?['Choose a day.','day']:0;
+if(bad){fail(bad[0]);(bad[1]?$(bad[1]):document.querySelector('[name=type]')).focus();return}
+fail('');req={name,age:+a,phone,type,day};write();$('f').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'});if(matchMedia('(pointer:coarse)').matches)location.href=$('sms').href};
+$('edit').onclick=()=>{$('done').hidden=true;$('f').hidden=false;$('name').focus()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent)}catch{const r=document.createRange();r.selectNodeContents($('msg'));getSelection().removeAllRanges();getSelection().addRange(r);if(!document.execCommand('copy'))return}$('copy').textContent=T('Copied')};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l,()=>{draw();gal()})});
 const nav=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};$('menu').onclick=()=>nav(!$('nav').classList.contains('open'));$('nav').onclick=()=>nav(false);addEventListener('keydown',e=>e.key==='Escape'&&nav(false));
 translate();draw();gal();
