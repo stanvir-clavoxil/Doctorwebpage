@@ -18,6 +18,9 @@ Needs Node 22.13 or newer. Nothing to install.
 
 Use a host with an always-on process and a permanent disk, or bookings and reminders will be lost. Put HTTPS in front. Run one copy only, and back up the database file daily: it holds patient names, ages and phone numbers.
 
+## Free page on GitHub Pages
+`docs/` is a public page without online booking or `/admin`: patients call or send an SMS. It is made from `index.html`, so do not edit it by hand. After a change to `index.html`, run `node build-free-page.js`.
+
 ## Put it online with Render
 `render.yaml` holds the setup: one small server in Singapore and a 1 GB permanent disk, about $7.25 a month plus any tax (checked 1 January 2027).
 
