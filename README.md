@@ -18,6 +18,20 @@ Needs Node 22.13 or newer. Nothing to install.
 
 Use a host with an always-on process and a permanent disk, or bookings and reminders will be lost. Put HTTPS in front. Run one copy only, and back up the database file daily: it holds patient names, ages and phone numbers.
 
+## Put it online with Render
+`render.yaml` holds the setup: one small server in Singapore and a 1 GB permanent disk, about $7.25 a month plus any tax (checked 1 January 2027).
+
+1. Sign in at https://render.com with GitHub and add a payment card.
+2. Choose New, then Blueprint, and pick this repository.
+3. Type an `ADMIN_PASSWORD` of 10 characters or more when asked. Use a new one, and keep it private.
+4. Press Deploy. The address ends in `onrender.com` and has HTTPS.
+
+- Every change to the `main` branch goes online by itself. The site is away for a few seconds each time.
+- For your own domain, add it under Settings, then Custom Domains. Then add `SITE_URL` (for example `https://example.com`) under Environment, so links in messages use it.
+- The SMS and voice keys from `.env.example` also go under Environment.
+- The site copies its database to `/var/data/backups` each day and keeps 7 copies. Render also keeps 7 daily copies of the whole disk. To recover, use a file from `backups`, because a whole-disk copy can catch the database mid-write. All copies are at Render, so download the Excel list now and then too.
+- While `index.html` is still marked draft, the site asks search engines not to list it. Anyone with the address can still open it and book.
+
 ## Booking and confirmation
 Patients choose a time and give name, age, mobile number and type (New, Old, Report). The time is held at once, and the booking waits until staff press Confirm. Reminders are planned only after that. To skip this step, tick "Confirm online bookings automatically" under Hours and rules. Bookings made by staff are confirmed at once.
 

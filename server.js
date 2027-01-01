@@ -1,7 +1,7 @@
 // Website, appointment booking and notifications. Needs Node 22.13 or newer; no packages to install.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), zlib = require('node:zlib');
 const { DatabaseSync } = require('node:sqlite');
-const E = process.env, PORT = E.PORT || 3000, SITE = (E.SITE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
+const E = process.env, PORT = E.PORT || 3000, SITE = (E.SITE_URL || E.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
 if (!E.ADMIN_PASSWORD || E.ADMIN_PASSWORD.length < 10) { console.error('Set ADMIN_PASSWORD (10 characters or more) before starting.'); process.exit(1); }
 const SECRET = crypto.createHash('sha256').update('session:' + E.ADMIN_PASSWORD).digest();
 const smsOn = !!E.SMS_API_KEY, voiceOn = !!(E.TWILIO_SID && E.TWILIO_TOKEN && E.TWILIO_FROM);
@@ -181,7 +181,8 @@ const publicView = a => ({ code: a.code, link: `/a/${a.token}`, date: a.date, ti
 /* ---- web ---- */
 const hits = new Map(); setInterval(() => hits.clear(), HR).unref();
 const limit = (key, n) => { const c = (hits.get(key) || 0) + 1; hits.set(key, c); if (c > n) throw new Bad('Too many tries. Please wait an hour, or call the chamber.', 429); };
-const ipOf = q => E.TRUST_PROXY === '1' ? String(q.headers['x-forwarded-for'] || '').split(',').pop().trim() || q.socket.remoteAddress : q.socket.remoteAddress;
+// Render appends its own addresses to X-Forwarded-For, so the last one is shared by all visitors. Its edge always overwrites True-Client-IP.
+const ipOf = q => E.RENDER ? String(q.headers['true-client-ip'] || '') || q.socket.remoteAddress : E.TRUST_PROXY === '1' ? String(q.headers['x-forwarded-for'] || '').split(',').pop().trim() || q.socket.remoteAddress : q.socket.remoteAddress;
 const sign = v => v + '.' + crypto.createHmac('sha256', SECRET).update(v).digest('base64url');
 const same = (a, b) => crypto.timingSafeEqual(crypto.createHash('sha256').update(a).digest(), crypto.createHash('sha256').update(b).digest());
 const staffOk = q => { const c = /(?:^|; )s=([^;]+)/.exec(q.headers.cookie || '')?.[1] || '', v = c.split('.')[0]; return +v > Date.now() && same(c, sign(v)); };
@@ -314,7 +315,20 @@ async function api(q, url, res) {
   }
   throw new Bad('Not found.', 404);
 }
+// Search engines are asked to stay away until the draft notes are switched off in index.html.
+const DRAFT = /<body class="draft">/.test(file('index.html'));
+/* ---- daily backup: a clean copy of the database, the newest 7 are kept ---- */
+function backup() {
+  if (!E.BACKUP_DIR) return;
+  try {
+    fs.mkdirSync(E.BACKUP_DIR, { recursive: true }); const to = path.join(E.BACKUP_DIR, `appointments-${day(Date.now())}.db`);
+    if (fs.existsSync(to)) return;
+    fs.rmSync(to + '.part', { force: true }); db.prepare('VACUUM INTO ?').run(to + '.part'); fs.renameSync(to + '.part', to);
+    fs.readdirSync(E.BACKUP_DIR).filter(f => /^appointments-\d{4}-\d\d-\d\d\.db$/.test(f)).sort().slice(0, -7).forEach(f => fs.rmSync(path.join(E.BACKUP_DIR, f)));
+  } catch (e) { console.error('Backup failed: ' + e.message); }
+}
 http.createServer(async (q, res) => {
+  if (DRAFT) res.setHeader('x-robots-tag', 'noindex');
   const H = (s, t, d) => { res.writeHead(s, { 'content-type': t, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
     'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'none'" }); res.end(d); };
   try {
@@ -324,6 +338,7 @@ http.createServer(async (q, res) => {
       res.setHeader('content-disposition', `attachment; filename="appointments-${day(Date.now())}.xlsx"`); return H(200, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', excel(url.searchParams));
     }
     if (p.startsWith('/api/')) return H(200, 'application/json', JSON.stringify(await api(q, url, res)));
+    if (p === '/healthz') { db.prepare('SELECT 1 FROM settings').get(); return H(200, 'text/plain', 'ok'); }
     if (p === '/') return H(200, 'text/html; charset=utf-8', file('index.html'));
     if (p === '/admin') return H(200, 'text/html; charset=utf-8', file('admin.html'));
     if (/^\/a\/[\w-]{20}$/.test(p)) return H(200, 'text/html; charset=utf-8', file('my.html'));
@@ -332,3 +347,4 @@ if (/^\/media\/[a-f0-9]{20}\.jpg$/.test(p) && fs.existsSync(path.join(MEDIA, p.s
   } catch (e) { if (!e.s) console.error(e); if (!res.headersSent) H(e.s || 500, 'application/json', JSON.stringify({ error: e.s ? e.message : 'Something went wrong. Please call the chamber.' })); }
 }).listen(PORT, E.HOST || '0.0.0.0', () => console.log(`Running at ${SITE}  SMS ${smsOn ? 'on' : 'off'}, voice calls ${voiceOn ? 'on' : 'off'}`));
 setInterval(tick, +(E.TICK_MS || 15000)); tick();
+backup(); setInterval(backup, HR);
