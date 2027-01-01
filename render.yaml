@@ -1,0 +1,28 @@
+# Tells Render (https://render.com) how to run this site.
+# One paid server plus a 1 GB permanent disk. Passwords are typed into Render, never here.
+services:
+  - type: web
+    name: prof-gc-das
+    runtime: node
+    plan: 0.5c-512mb
+    region: singapore
+    branch: main
+    buildCommand: node --version
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: DB_FILE
+        value: /var/data/appointments.db
+      - key: BACKUP_DIR
+        value: /var/data/backups
+      - key: DAILY_MESSAGE_LIMIT
+        value: "300"
+      - key: ADMIN_PASSWORD
+        sync: false
